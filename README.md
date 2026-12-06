@@ -8,15 +8,25 @@
 
 Organiza tu vocabulario, gramática y frases por curso. Crea tus propias tarjetas o importa un tema entero y elige cómo practicarlo.
 
-[Probar la demo sin registro](https://lexora-one-alpha.vercel.app/es/demo) · [Try the demo in English](https://lexora-one-alpha.vercel.app/en/demo)
+**Una app de JVOR Studios · An app by JVOR Studios**
+
+[Probar la demo sin registro](https://lexora-one-alpha.vercel.app/es/demo) · [Try the demo in English](https://lexora-one-alpha.vercel.app/en/demo) · [Abrir Lexora](https://lexora-one-alpha.vercel.app/es)
 
 </div>
 
-> **Un viaje a Brighton.** Pide un billete, completa una frase y escucha el anuncio del andén. Al terminar verás tus respuestas y cuándo volverías a repasar la tarjeta.
+[Primera sesión](#tu-primera-sesión) · [Funciones](#qué-puedes-hacer) · [Importación](#importa-un-tema-completo) · [Arranque local](#arranque-local)
 
-> **Acceso público y gratuito.** Crea una cuenta con Google. Si ya tienes una cuenta con contraseña, puedes seguir usándola. [Crear una cuenta](https://lexora-one-alpha.vercel.app/es/signup)
+## Prueba la demo de Brighton
 
-[Funciones](#qué-puedes-hacer) · [Ejemplo de importación](#importa-un-tema-completo) · [Arranque local](#arranque-local) · [Cómo está construida](#cómo-está-construida)
+Practica inglés B1 con tres ejercicios. Revela el significado de una expresión y valora cuánto te ha costado recordarla. Después, completa una frase y escucha un anuncio para identificar el andén. Puedes consultar la transcripción del audio.
+
+Al terminar verás tus aciertos y el intervalo de repaso que FSRS calcula para la tarjeta según tu valoración. Tu progreso se guarda en la pestaña y puedes repetir la demo cuando quieras.
+
+## Tu primera sesión
+
+1. Crea una cuenta gratuita con Google y prepara un curso. Si ya tienes una cuenta con contraseña, puedes seguir usándola. [Crear una cuenta](https://lexora-one-alpha.vercel.app/es/signup)
+2. En **Hoy → Guía rápida de Lexora**, revela la solución de la tarjeta de ejemplo y prueba las valoraciones. También puedes volver al recorrido de nueve temas desde **Ayuda**. [Abrir la guía con tu cuenta](https://lexora-one-alpha.vercel.app/es/app/help)
+3. Crea tu primer mazo o importa uno. Abre **Estudio programado** para iniciar tus repasos y luego consulta el resultado en **Estadísticas**.
 
 ![Panel Hoy de Lexora en escritorio con cuatro tarjetas disponibles y accesos para estudiar, organizar mazos e importar contenido.](docs/evidence/assets/readme-hoy.webp)
 
@@ -31,7 +41,7 @@ Organiza tu vocabulario, gramática y frases por curso. Crea tus propias tarjeta
 | **Estudio programado** | Abre la cola del día, revela la respuesta y elige **Otra vez**, **Difícil**, **Bien** o **Fácil**. FSRS calcula el siguiente repaso para esa tarjeta. Puedes pausar la sesión y retomarla. |
 | **Estudio libre** | Practica desde un mazo o elige varios. Puedes escribir tu respuesta antes de revelarla y marcar tarjetas para volver a intentarlas en una ronda al terminar. El resumen muestra el tiempo y las tarjetas vistas. |
 | **Historial y estadísticas** | Filtra los repasos y consulta la actividad, el tiempo registrado, las tarjetas difíciles y los próximos vencimientos del curso activo. |
-| **Ayuda integrada** | Sigue la guía de primera sesión, prueba una tarjeta de ejemplo y abre los tutoriales desde **Ayuda** o desde las pantallas de estudio e importación. |
+| **Mazos de destrezas B1** | Importa tarjetas que comparten una lectura o grabación y practica con respuestas breves, opciones, consignas orales o escritas y modelos de pronunciación, según el mazo. |
 
 Cada tarjeta tiene su propio estado de memoria. Por ejemplo, puedes practicar el significado de *warm up* con una tarjeta y recuperar la expresión en inglés con otra. Cada una avanza según tus respuestas.
 
@@ -58,10 +68,16 @@ Warm up (uórm ap),Calentar antes de hacer ejercicio.,sports verbs
 
 [Formato, columnas y manejo de duplicados](docs/IMPORT_FORMAT.md)
 
+Para preparar materiales con fuentes y modelos, usa **Importar → Mazos de destrezas B1**. Puedes partir de una plantilla o abrir un archivo `.lexora.json`. En un mazo de Listening con grabaciones, el simulacro agrupa las preguntas por audio y ofrece dos escuchas por bloque. [Formato de los mazos de destrezas B1](docs/IMPORT_FORMAT.md#mazos-de-destrezas-b1)
+
 ## Instalación y copias de tus datos
 
 - **Instala Lexora** desde un navegador compatible para abrirla desde su icono en el móvil o escritorio. Para estudiar y sincronizar hace falta conexión. [Guía de la aplicación instalable](docs/PWA.md)
-- **Descarga tus datos** desde Ajustes en JSON o CSV. La copia incluye cursos, mazos, tarjetas, progreso, historial y preferencias. Puedes revisar una copia y restaurarla en la misma cuenta, lo que sustituye sus datos actuales tras la confirmación. [Exportación y restauración](docs/DATA_EXPORT.md)
+- **Descarga tus datos** desde Ajustes en JSON o CSV. La copia completa incluye cursos, mazos, tarjetas, progreso, historial, preferencias y los audios modelo de tus mazos. Puedes revisar una copia y restaurarla en la misma cuenta, lo que sustituye sus datos actuales tras la confirmación. [Exportación y restauración](docs/DATA_EXPORT.md)
+
+## In English
+
+Lexora helps you organise vocabulary, grammar and phrases into language courses and decks. Try the Brighton demo without signing up to review a card, complete a grammar exercise and listen to a station announcement. With a Google account, you can build your own decks, practise freely or follow an FSRS review schedule and track your progress. [Try the English demo](https://lexora-one-alpha.vercel.app/en/demo)
 
 ## Arranque local
 
@@ -108,4 +124,6 @@ El adaptador de estudio encapsula [`ts-fsrs`](https://github.com/open-spaced-rep
 
 ## Licencia
 
-La licencia está pendiente de decisión. Todos los derechos reservados. [Política de contenido](docs/CONTENT_POLICY.md)
+La licencia está pendiente de decisión. [Política de contenido](docs/CONTENT_POLICY.md)
+
+© 2026 JVOR Studios. Todos los derechos reservados.
