@@ -53,6 +53,7 @@ export function WorkspaceFrame({
       data-import-flow={pathname === "/import" || undefined}
       data-deck-detail={pathname.startsWith("/decks/") || undefined}
       data-course-management={pathname === "/app/courses" || undefined}
+      data-help={pathname === "/app/help" || undefined}
     >
       <a className="skip-link" href="#workspace-content">
         {t("skip")}
