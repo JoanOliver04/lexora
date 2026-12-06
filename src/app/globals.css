@@ -254,7 +254,8 @@
     [data-study-session],
     [data-import-flow],
     [data-deck-detail],
-    [data-course-management]
+    [data-course-management],
+    [data-help]
   )
   .workspace-bottom-nav {
   position: static;

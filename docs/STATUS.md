@@ -1,5 +1,9 @@
 # Lexora — Estado actual
 
+## Guía de inicio y ayuda integrada
+
+**LEX-19.1 · Actualización de los tutoriales.** Desde Hoy o Ayuda, la guía ES/EN reúne nueve temas. La primera sesión conserva la tarjeta de ejemplo y explica cómo crear y repasar una tarjeta real. La ayuda incluye estudio libre, gestión de cursos, importación de mazos de destrezas B1, simulacro de Listening y restauración de copias. Las pantallas de estudio programado e importación conservan las instrucciones en contexto.
+
 ## Portada y demo pública de Brighton
 
 La portada y las pantallas de acceso enlazan a una sesión bilingüe abierta en [español](https://lexora-one-alpha.vercel.app/es/demo) e [inglés](https://lexora-one-alpha.vercel.app/en/demo). La demo combina recuperación de vocabulario, una respuesta escrita y un anuncio de estación. Al terminar muestra los resultados del visitante y el intervalo de FSRS para su tarjeta. El progreso dura una pestaña y se puede reiniciar. La fotografía, el audio y las tarjetas para compartir se sirven desde Lexora. Se conserva la configuración de registro del despliegue.
@@ -213,12 +217,10 @@ para pruebas nuevas. Los ajustes de apertura pública del proyecto alojado
 tienen su propia comprobación en [Seguridad de despliegue](DEPLOYMENT_SECURITY.md).
 Registro privado vigente. Los resultados remotos se registran en la PR.
 
-**LEX-19.1 · Tutoriales integrados.** Ayuda se abre desde Hoy, la navegación
-y los accesos rápidos. Incluye una ruta para la primera sesión, seis guías por
-tarea, una tarjeta de ejemplo sin persistencia y ayuda contextual desplegable
-en Estudio e Importar. Las guías se sirven en español e inglés en el área
-autenticada y enlazan a las pantallas reales. Sin migraciones ni dependencias.
-Las comprobaciones de CI y publicación se registran en la PR.
+**LEX-19.1 · Primera versión de los tutoriales integrados.** Se añadió Ayuda
+desde Hoy, la navegación y los accesos rápidos, con seis guías por tarea, una
+tarjeta de ejemplo y ayuda contextual en Estudio e Importar. Las comprobaciones
+de CI y publicación de esa entrega se registraron en su PR.
 
 **LEX-18.1 · Logotipo definitivo.** El PNG de 1254 × 1254 px aprobado se guarda
 intacto en `assets/brand/logo-lexora.png`. El generador existente usa Chromium
