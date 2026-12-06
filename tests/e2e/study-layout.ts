@@ -1,7 +1,12 @@
 import { expect, type Page, type TestInfo } from "@playwright/test";
 
 /** Layout proof only: root text scaling is not native browser zoom or a physical device. */
-export async function assertStudyLayout(page: Page, info: TestInfo, stage: string) {
+export async function assertStudyLayout(
+  page: Page,
+  info: TestInfo,
+  stage: string,
+  { fullPageScreenshot = true }: { fullPageScreenshot?: boolean } = {},
+) {
   const originalViewport = page.viewportSize();
   if (!originalViewport) throw new Error("Study layout requires an explicit viewport");
   const original = await page.evaluate(() => ({
@@ -69,13 +74,13 @@ export async function assertStudyLayout(page: Page, info: TestInfo, stage: strin
         if (variant.name === "narrow-320-text-200")
           await page.screenshot({
             path: info.outputPath(`${label}.png`),
-            fullPage: true,
+            fullPage: fullPageScreenshot,
             animations: "disabled",
           });
       } catch (error) {
         await page.screenshot({
           path: info.outputPath(`${label}-failure.png`),
-          fullPage: true,
+          fullPage: fullPageScreenshot,
           animations: "disabled",
         });
         throw error;

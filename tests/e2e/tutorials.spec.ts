@@ -47,7 +47,8 @@ for (const locale of ["es", "en"] as const) {
     await page.keyboard.press("Enter");
     await expect(answer).toBeVisible();
     await expect(example.getByText(es ? "Otra vez" : "Again", { exact: true })).toBeVisible();
-    await assertStudyLayout(page, info, `tutorials-${locale}`);
+    // At 200% text size the full guide can exceed browser screenshot limits.
+    await assertStudyLayout(page, info, `tutorials-${locale}`, { fullPageScreenshot: false });
     await audit(page, info, `tutorials-${locale}`);
     await page.screenshot({
       path: info.outputPath(`tutorials-${locale}.png`),
