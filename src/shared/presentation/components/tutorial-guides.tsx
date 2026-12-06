@@ -3,10 +3,13 @@ import { useTranslations } from "next-intl";
 export const tutorialTopics = {
   library: { href: "/decks#new-deck", steps: 4 },
   study: { href: "/app/study", steps: 4 },
+  freeStudy: { href: "/app/study/free", steps: 3 },
   import: { href: "/import", steps: 4 },
+  skills: { href: "/import/eoi", steps: 4 },
   progress: { href: "/app/statistics", steps: 3 },
+  courses: { href: "/app/courses", steps: 3 },
   preferences: { href: "/app/settings", steps: 3 },
-  data: { href: "/app/settings/data", steps: 3 },
+  data: { href: "/app/settings#export-title", steps: 3 },
 } as const;
 
 export type TutorialTopic = keyof typeof tutorialTopics;

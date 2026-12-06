@@ -44,7 +44,7 @@
   },
   "Tutorials": {
     "title": "Learn to use Lexora",
-    "intro": "Follow the steps for your first session or jump to the topic you need.",
+    "intro": "Your first course starts empty. Follow the first-session guide to make a card, or import your notes if you already have study material.",
     "todayLink": "Quick guide to Lexora",
     "firstTitle": "Your first session",
     "topicsLabel": "Help topics",
@@ -76,7 +76,7 @@
         "steps": {
           "1": "In My decks, open New deck. Give it a name, such as Travel, and select Create deck.",
           "2": "In My concepts, open New concept. Use “borrow” as the title and “take and return later” as the summary. Select Create concept.",
-          "3": "Open the concept and find New item. Choose Basic recall, enter “Take and return later” and “borrow”, then select Create item.",
+          "3": "Open the concept and find New item. Choose Basic recall. Enter “Which word means to take something you plan to return?” in Prompt and “borrow” in Answer. Select Create item.",
           "4": "Open the Travel deck. Under Add concepts, find “borrow” and select Add to deck."
         },
         "tip": "A concept can belong to several decks and share its progress. Use Show archived to find and restore content.",
@@ -90,10 +90,22 @@
           "1": "Select Start session on Today when you have cards available.",
           "2": "Choose the decks you want to practise and select Create session.",
           "3": "Try to remember the answer, then select Reveal answer.",
-          "4": "Choose how well you remembered. Wait for Lexora to save the review before closing."
+          "4": "Choose Again, Hard, Good or Easy based on how well you remembered. Wait for Lexora to save your rating before closing."
         },
-        "tip": "To take a break, select Pause session. On Today, select View open sessions to resume.",
+        "tip": "To take a break, select Pause session. From Today, open View open sessions, choose your session and select Resume session. To correct a card, reveal the answer and select Edit card.",
         "action": "Prepare a session"
+      },
+      "freeStudy": {
+        "label": "Free study",
+        "title": "Practise whenever you like",
+        "intro": "Free study lets you practise cards before they are due. Your scheduled review dates stay the same.",
+        "steps": {
+          "1": "Open Free study from Today, or select Practice freely in an active deck with cards.",
+          "2": "Use all decks or choose the ones you want. Select Start free study, try to answer and reveal the answer to compare.",
+          "3": "After revealing a card, you can mark it for another round. Select Finish session to see the summary and practise the marked cards again."
+        },
+        "tip": "In Statistics, you can also do a free study round with the difficult cards listed there.",
+        "action": "Open Free study"
       },
       "import": {
         "label": "Import",
@@ -101,24 +113,49 @@
         "intro": "Bring in Anki cards or use Lexora’s template to prepare a vocabulary, grammar or phrase set.",
         "steps": {
           "1": "Decide where you want to put the cards. You can create a deck while importing.",
-          "2": "Open Import to view the template or copy a prompt for ChatGPT. Upload the file or paste the generated text.",
-          "3": "Use the preview to check the front, back and tags of each card.",
+          "2": "In Import, you can download a sample CSV or copy a prompt for ChatGPT. Upload a UTF-8 TXT or CSV file, or paste your text.",
+          "3": "Generate a preview. Check which columns contain fronts, backs and tags, and review any rows with issues.",
           "4": "Choose the deck and what to do with duplicates. Check the summary and select Import into the course."
         },
-        "tip": "The preview lets you check columns and rows before saving. You can skip duplicates or copy them as new concepts.",
+        "tip": "From Edit deck, Add keeps the existing cards and skips matching fronts. Replace asks for confirmation and replaces the deck contents while keeping the previous cards’ history.",
         "action": "Open Import"
+      },
+      "skills": {
+        "label": "B1 skills",
+        "title": "Prepare and practise B1 skills decks",
+        "intro": "Alongside Grammar and Vocabulary, you can prepare exercises for Reading, Listening, Speaking, Writing, Mediation and Pronunciation.",
+        "steps": {
+          "1": "In Import, open B1 skills decks. Choose a template or open a .lexora.json file. For a CSV, confirm whether it contains Grammar or Vocabulary.",
+          "2": "Check the questions, model answers and any linked passages or recordings. Select Preview import to see which cards will be created, updated or removed from the deck before saving.",
+          "3": "Open the saved deck to practise. For written or spoken exercises, reveal the answer and compare your attempt with the model. If Record local attempt is available, you can listen back on that device.",
+          "4": "For a mock exam, open a Listening deck with saved audio and select Listening mock exam. Choose a source, listen up to twice and answer every question. Select Mark block to see the answers and any included transcript."
+        },
+        "tip": "In the mock exam, Start a new attempt clears your answers and resets the play count after you confirm.",
+        "action": "Open B1 skills decks"
       },
       "progress": {
         "label": "Progress",
         "title": "See what you have practised",
         "intro": "Statistics summarises your saved reviews. History shows them one by one.",
         "steps": {
-          "1": "Open Statistics and select the period you want to see.",
+          "1": "Open Statistics to see your activity, difficult cards and upcoming reviews. Choose a period and apply the filters.",
           "2": "Open History to filter by date, deck or rating.",
           "3": "Return to Today to see whether more cards are available."
         },
         "tip": "If you have no activity yet, review one card and wait for it to save.",
         "action": "View Statistics"
+      },
+      "courses": {
+        "label": "Courses",
+        "title": "Organise your study into courses",
+        "intro": "Each course has its own decks, progress and daily limits. Today shows the active course.",
+        "steps": {
+          "1": "Select the course name in the header or open Manage courses from Settings.",
+          "2": "To add a course, enter its name and the language you want to study under New course. Select Create course.",
+          "3": "To return to another course, select it under Choose a course and select Switch course."
+        },
+        "tip": "Check the active course before importing cards or starting a session.",
+        "action": "Open My courses"
       },
       "preferences": {
         "label": "Settings",
@@ -127,22 +164,22 @@
         "steps": {
           "1": "In Settings, choose your language, theme and time zone. The time zone sets when your study day begins.",
           "2": "Change the new card limit or the maximum reviews and save your preferences.",
-          "3": "To put Lexora on your home screen, use Install Lexora if it appears or open your browser menu."
+          "3": "To add Lexora to your home screen, select Install Lexora if it appears or use your browser menu. An internet connection is required to study and save changes."
         },
-        "tip": "If you reach your limit today, you can carry on when the next study day begins.",
+        "tip": "Daily limits reset at midnight in your time zone. You can still use Free study when no cards are available for scheduled review.",
         "action": "Open Settings"
       },
       "data": {
         "label": "Data",
-        "title": "Download your data",
+        "title": "Download and restore your data",
         "intro": "You can download your courses, content and saved activity, including archived items.",
         "steps": {
-          "1": "In Settings, find Keep your data with you.",
-          "2": "Choose Download CSV for a spreadsheet or Download JSON to keep the data in a structured format.",
-          "3": "Keep the file somewhere private. The download contains your data in plain text."
+          "1": "In Settings, find Keep your data with you. Select Download complete backup to save a .lexora file that includes model audio. JSON and CSV save your data and references to those audio files.",
+          "2": "Under Restore a backup, select a backup downloaded from this same account and check its date and contents.",
+          "3": "Restoring replaces your current courses, content, progress and preferences. To keep them, download another backup before typing RESTORE to confirm."
         },
-        "tip": "Use the export to keep a copy of your data. Lexora does not restore it automatically.",
-        "action": "See information about your data"
+        "tip": "Keep your backups somewhere private. Downloaded files contain unencrypted data.",
+        "action": "Open backups in Settings"
       }
     }
   },
