@@ -40,7 +40,7 @@ for (const locale of ["es", "en"] as const) {
     await reveal.focus();
     await page.keyboard.press("Enter");
     await expect(meaning).toBeVisible();
-    await button(es ? "Bien" : "Hard").press("Enter");
+    await button(es ? "Bien" : "Again").press("Enter");
 
     const grammar = heading(es ? "Antes de embarcar" : "Before boarding");
     await expect(grammar).toBeFocused();
@@ -84,7 +84,7 @@ for (const locale of ["es", "en"] as const) {
     await button(es ? "Ver resultados" : "View results").press("Enter");
 
     const results = heading(es ? "Tu viaje en cifras" : "Your journey in numbers");
-    const score = page.getByText(es ? "2/2" : "0/2", { exact: true });
+    const score = page.getByText(es ? "3/3" : "0/3", { exact: true });
     await expect(results).toBeFocused();
     await expect(score).toBeVisible();
     await page.reload();

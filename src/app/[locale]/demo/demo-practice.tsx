@@ -56,12 +56,15 @@ function Result({
 }) {
   const { review, draft, platform } = state;
   if (!review || !platform) return null;
+  const vocabularyRemembered = review.rating !== "again";
   const grammarCorrect = grammarMatches(draft);
   const platformCorrect = platform === CORRECT_PLATFORM;
+  const correctCount =
+    Number(vocabularyRemembered) + Number(grammarCorrect) + Number(platformCorrect);
   return (
     <div className={styles["stack"]}>
       <p className={styles["score"]}>
-        <strong>{Number(grammarCorrect) + Number(platformCorrect)}/2</strong> {t.resultLabel}
+        <strong>{correctCount}/3</strong> {t.resultLabel}
       </p>
       <dl className={styles["breakdown"]}>
         <div>
