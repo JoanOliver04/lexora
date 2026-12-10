@@ -1,106 +1,85 @@
-<div align="center">
+<p align="center">
+  <img src="public/icons/lexora-v2/brand-128.png" width="88" height="88" alt="Lexora" />
+</p>
 
-<img src="public/icons/lexora-v2/brand-128.png" width="88" height="88" alt="" />
-
-# Lexora
-
-**Estudio de idiomas con tarjetas y repetición espaciada**
-
-Organiza tu vocabulario, gramática y frases por curso. Crea tus propias tarjetas o importa un tema entero y elige cómo practicarlo.
-
-**Una app de JVOR Studios · An app by JVOR Studios**
-
-[Abrir Lexora en español](https://lexora-one-alpha.vercel.app/es) · [Open Lexora in English](https://lexora-one-alpha.vercel.app/en)
-
-[Probar la demo sin registro](https://lexora-one-alpha.vercel.app/es/demo) · [Try the demo in English](https://lexora-one-alpha.vercel.app/en/demo)
-
-</div>
-
-[Capturas](#capturas-de-lexora) · [Primera sesión](#tu-primera-sesión) · [Funciones](#qué-puedes-hacer) · [Importación](#importa-un-tema-completo) · [Arranque local](#arranque-local)
-
-## Prueba la demo de Brighton
-
-Practica inglés B1 con tres ejercicios. Revela el significado de una expresión y valora cuánto te ha costado recordarla. Después, completa una frase y escucha un anuncio para identificar el andén. Puedes consultar la transcripción del audio.
-
-Al terminar verás tus aciertos y el intervalo de repaso que FSRS calcula para la tarjeta según tu valoración. Tu progreso se guarda en la pestaña y puedes repetir la demo cuando quieras.
-
-## Tu primera sesión
-
-1. Crea una cuenta gratuita con Google y prepara un curso. Si ya tienes una cuenta con contraseña, puedes seguir usándola. [Crear una cuenta](https://lexora-one-alpha.vercel.app/es/signup)
-2. En **Hoy → Guía rápida de Lexora**, revela la solución de la tarjeta de ejemplo y prueba las valoraciones. También puedes volver al recorrido de nueve temas desde **Ayuda**. [Abrir la guía con tu cuenta](https://lexora-one-alpha.vercel.app/es/app/help)
-3. Crea tu primer mazo o importa uno. Abre **Estudio programado** para iniciar tus repasos y luego consulta el resultado en **Estadísticas**.
-
-## Capturas de Lexora
-
-Las 18 capturas están en modo claro. Puedes abrir cualquiera a tamaño completo.
+<h1 align="center">Lexora</h1>
 
 <p align="center">
-  <a href="docs/images/readme/01-landing-desktop-light-en.webp"><img src="docs/images/readme/01-landing-desktop-light-en.webp" alt="Portada pública de Lexora con la demo de Brighton" width="100%" /></a>
+  <strong>Turn your English notes into flashcards and review them with spaced repetition.</strong><br />
+  A bilingual web app for building your own decks, practising active recall and tracking what you remember.
+</p>
+
+<p align="center">
+  <strong><a href="https://lexora-one-alpha.vercel.app/en/demo">Try the demo</a></strong> ·
+  <a href="https://lexora-one-alpha.vercel.app/en">Open Lexora</a> ·
+  <a href="https://lexora-one-alpha.vercel.app/es">Spanish version</a>
+</p>
+
+[About](#about-lexora) · [Screenshots](#screenshots) · [Features](#features) · [Architecture](#architecture) · [Local development](#local-development)
+
+## About Lexora
+
+I built Lexora to study English with the vocabulary, grammar and phrases from my own lessons. I wanted to turn those notes into decks I could organise by topic and review throughout the week. Lexora supports both scheduled reviews with **FSRS** (Free Spaced Repetition Scheduler) and free practice in a deck of your choice.
+
+The app works on desktop and mobile, with an English and Spanish interface. New accounts use Google sign-in. Existing accounts with a password can still sign in with it.
+
+## Try the Brighton demo
+
+Practise B1 English on a train journey from London Victoria to Brighton. The demo runs without an account.
+
+1. Recall the meaning of a travel expression and rate how well you remembered it.
+2. Complete a sentence with the correct verb form.
+3. Listen to a station announcement and choose the platform. A transcript is available.
+
+The results show a score out of three and the estimated next review for the vocabulary card. Progress stays in your browser tab, and you can restart the demo at any time.
+
+[Try the English demo](https://lexora-one-alpha.vercel.app/en/demo) · [Try the Spanish demo](https://lexora-one-alpha.vercel.app/es/demo)
+
+<a name="capturas-de-lexora"></a>
+
+## Screenshots
+
+The gallery contains 18 light-mode captures from the live app and demo. Some show the Spanish interface. Click any image to open it at full size.
+
+<p align="center">
+  <a href="docs/images/readme/01-landing-desktop-light-en.webp"><img src="docs/images/readme/01-landing-desktop-light-en.webp" alt="Public Lexora homepage with the Brighton demo" width="100%" /></a>
 </p>
 
 <table>
   <tr>
     <td width="50%" align="center" valign="top">
-      <strong>Hoy</strong><br />
-      <a href="docs/images/readme/01-today-desktop-es.webp"><img src="docs/images/readme/01-today-desktop-es.webp" alt="Panel Hoy con cuatro tarjetas pendientes y accesos a estudio, mazos e importación" width="100%" /></a>
+      <strong>Today</strong><br />
+      <a href="docs/images/readme/01-today-desktop-es.webp"><img src="docs/images/readme/01-today-desktop-es.webp" alt="Today dashboard with four cards due and shortcuts to study, organise decks and import material" width="100%" /></a>
     </td>
     <td width="50%" align="center" valign="top">
-      <strong>Preparar un repaso de Verbs</strong><br />
-      <a href="docs/images/readme/15-verbs-session-setup-desktop-light-es.webp"><img src="docs/images/readme/15-verbs-session-setup-desktop-light-es.webp" alt="Preparación del repaso con el mazo Verbs como única selección" width="100%" /></a>
+      <strong>Set up a Verbs review</strong><br />
+      <a href="docs/images/readme/15-verbs-session-setup-desktop-light-es.webp"><img src="docs/images/readme/15-verbs-session-setup-desktop-light-es.webp" alt="Review setup with only the Verbs deck selected" width="100%" /></a>
     </td>
   </tr>
 </table>
 
 <details>
-<summary>Repaso de Verbs y estadísticas</summary>
+<summary>Verbs review and statistics</summary>
 
 <table>
   <tr>
     <td width="50%" align="center" valign="top">
-      <strong>Tarjeta de repaso de Verbs</strong><br />
-      <a href="docs/images/readme/16-verbs-review-card-desktop-light-es.webp"><img src="docs/images/readme/16-verbs-review-card-desktop-light-es.webp" alt="Tarjeta de recuperación activa antes de que Lexora revele el verbo en inglés" width="100%" /></a>
+      <strong>Verbs review card</strong><br />
+      <a href="docs/images/readme/16-verbs-review-card-desktop-light-es.webp"><img src="docs/images/readme/16-verbs-review-card-desktop-light-es.webp" alt="Active recall prompt before Lexora reveals the English verb" width="100%" /></a>
     </td>
     <td width="50%" align="center" valign="top">
-      <strong>Respuesta e intervalos de repaso</strong><br />
-      <a href="docs/images/readme/17-verbs-review-answer-desktop-light-es.webp"><img src="docs/images/readme/17-verbs-review-answer-desktop-light-es.webp" alt="Respuesta revelada con pronunciación, las cuatro valoraciones FSRS y sus intervalos estimados" width="100%" /></a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <strong>Estadísticas de Verbs</strong><br />
-      <a href="docs/images/readme/18-verbs-statistics-desktop-light-es.webp"><img src="docs/images/readme/18-verbs-statistics-desktop-light-es.webp" alt="Estadísticas del mazo Verbs de los últimos 30 días con repasos, recuerdo observado y distribución de valoraciones" width="100%" /></a>
-    </td>
-    <td width="50%" align="center" valign="top">
-      <strong>Repaso en móvil</strong><br />
-      <a href="docs/images/readme/02-study-guide-mobile-light-es.webp"><img src="docs/images/readme/02-study-guide-mobile-light-es.webp" alt="Tarjeta de vocabulario revelada y las cuatro valoraciones de repaso en la guía de estudio para móvil" width="220" /></a>
-    </td>
-  </tr>
-</table>
-
-</details>
-
-<details>
-<summary>Demo de Brighton</summary>
-
-<table>
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <strong>Demo · vocabulario</strong><br />
-      <a href="docs/images/readme/04-demo-vocabulary-desktop-light-en.webp"><img src="docs/images/readme/04-demo-vocabulary-desktop-light-en.webp" alt="Demo de Brighton con una tarjeta de vocabulario revelada y las cuatro valoraciones de repaso" width="100%" /></a>
-    </td>
-    <td width="50%" align="center" valign="top">
-      <strong>Demo · gramática</strong><br />
-      <a href="docs/images/readme/05-demo-grammar-desktop-light-en.webp"><img src="docs/images/readme/05-demo-grammar-desktop-light-en.webp" alt="Ejercicio de completar una frase en la demo de Brighton, con corrección de la respuesta" width="100%" /></a>
+      <strong>Answer and review intervals</strong><br />
+      <a href="docs/images/readme/17-verbs-review-answer-desktop-light-es.webp"><img src="docs/images/readme/17-verbs-review-answer-desktop-light-es.webp" alt="Revealed answer with pronunciation and the four FSRS ratings and estimated intervals" width="100%" /></a>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
-      <strong>Demo · escucha</strong><br />
-      <a href="docs/images/readme/06-demo-listening-desktop-light-en.webp"><img src="docs/images/readme/06-demo-listening-desktop-light-en.webp" alt="Anuncio de estación con audio, transcripción y opciones de andén" width="100%" /></a>
+      <strong>Verbs statistics</strong><br />
+      <a href="docs/images/readme/18-verbs-statistics-desktop-light-es.webp"><img src="docs/images/readme/18-verbs-statistics-desktop-light-es.webp" alt="Verbs deck statistics for the last 30 days, including reviews, observed recall and rating distribution" width="100%" /></a>
     </td>
     <td width="50%" align="center" valign="top">
-      <strong>Demo · resultados</strong><br />
-      <a href="docs/images/readme/07-demo-results-3-of-3-desktop-light-en.webp"><img src="docs/images/readme/07-demo-results-3-of-3-desktop-light-en.webp" alt="Resultados de la demo de Brighton con las respuestas y el intervalo hasta el siguiente repaso según FSRS" width="100%" /></a>
+      <strong>Mobile review</strong><br />
+      <a href="docs/images/readme/02-study-guide-mobile-light-es.webp"><img src="docs/images/readme/02-study-guide-mobile-light-es.webp" alt="A revealed vocabulary card and the four review ratings in the mobile study guide" width="220" /></a>
     </td>
   </tr>
 </table>
@@ -108,140 +87,182 @@ Las 18 capturas están en modo claro. Puedes abrir cualquiera a tamaño completo
 </details>
 
 <details>
-<summary>Biblioteca y ayuda</summary>
+<summary>Brighton demo</summary>
 
 <table>
   <tr>
     <td width="50%" align="center" valign="top">
-      <strong>Mazos</strong><br />
-      <a href="docs/images/readme/03-decks-desktop-light-en.webp"><img src="docs/images/readme/03-decks-desktop-light-en.webp" alt="Biblioteca con mazos de viajes, gramática y escucha, y el formulario para crear un mazo" width="100%" /></a>
+      <strong>Demo · vocabulary</strong><br />
+      <a href="docs/images/readme/04-demo-vocabulary-desktop-light-en.webp"><img src="docs/images/readme/04-demo-vocabulary-desktop-light-en.webp" alt="Brighton demo with a revealed vocabulary card and the four review ratings" width="100%" /></a>
     </td>
     <td width="50%" align="center" valign="top">
-      <strong>Conceptos</strong><br />
-      <a href="docs/images/readme/09-concepts-desktop-light-en.webp"><img src="docs/images/readme/09-concepts-desktop-light-en.webp" alt="Biblioteca con ejemplos de vocabulario y gramática B1, y el formulario para crear un concepto" width="100%" /></a>
+      <strong>Demo · grammar</strong><br />
+      <a href="docs/images/readme/05-demo-grammar-desktop-light-en.webp"><img src="docs/images/readme/05-demo-grammar-desktop-light-en.webp" alt="Sentence completion in the Brighton demo with feedback on the answer" width="100%" /></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <strong>Demo · listening</strong><br />
+      <a href="docs/images/readme/06-demo-listening-desktop-light-en.webp"><img src="docs/images/readme/06-demo-listening-desktop-light-en.webp" alt="Station announcement with audio, transcript and platform choices" width="100%" /></a>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <strong>Demo · results</strong><br />
+      <a href="docs/images/readme/07-demo-results-3-of-3-desktop-light-en.webp"><img src="docs/images/readme/07-demo-results-3-of-3-desktop-light-en.webp" alt="Brighton demo results showing the answers and when FSRS schedules the next review" width="100%" /></a>
+    </td>
+  </tr>
+</table>
+
+</details>
+
+<details>
+<summary>Deck library and study guide</summary>
+
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <strong>Decks</strong><br />
+      <a href="docs/images/readme/03-decks-desktop-light-en.webp"><img src="docs/images/readme/03-decks-desktop-light-en.webp" alt="Deck library with travel, grammar and listening decks and the form for creating a deck" width="100%" /></a>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <strong>Concepts</strong><br />
+      <a href="docs/images/readme/09-concepts-desktop-light-en.webp"><img src="docs/images/readme/09-concepts-desktop-light-en.webp" alt="Concept library with B1 vocabulary and grammar examples and the form for adding a concept" width="100%" /></a>
     </td>
   </tr>
 </table>
 
 <p align="center">
-  <strong>Guía de estudio</strong><br />
-  <a href="docs/images/readme/10-help-desktop-light-en.webp"><img src="docs/images/readme/10-help-desktop-light-en.webp" alt="Guía de la app para crear una tarjeta, repasarla y consultar el progreso" width="72%" /></a>
+  <strong>Study guide</strong><br />
+  <a href="docs/images/readme/10-help-desktop-light-en.webp"><img src="docs/images/readme/10-help-desktop-light-en.webp" alt="In-app guide to creating a card, reviewing it and checking progress" width="72%" /></a>
 </p>
 
 </details>
 
 <details>
-<summary>Lexora en móvil y pantalla de acceso</summary>
+<summary>Mobile and sign-in screens</summary>
 
 <table>
   <tr>
     <td width="50%" align="center" valign="top">
-      <strong>Hoy en móvil</strong><br />
-      <a href="docs/images/readme/11-today-mobile-light-es.webp"><img src="docs/images/readme/11-today-mobile-light-es.webp" alt="Panel Hoy en móvil y tema claro, con accesos rápidos para estudiar e importar" width="220" /></a>
+      <strong>Today on mobile</strong><br />
+      <a href="docs/images/readme/11-today-mobile-light-es.webp"><img src="docs/images/readme/11-today-mobile-light-es.webp" alt="Mobile dashboard in light mode with quick access to study and import" width="220" /></a>
     </td>
     <td width="50%" align="center" valign="top">
-      <strong>Demo en móvil</strong><br />
-      <a href="docs/images/readme/12-demo-vocabulary-mobile-light-en.webp"><img src="docs/images/readme/12-demo-vocabulary-mobile-light-en.webp" alt="Tarjeta de vocabulario de Brighton y valoraciones de repaso en la demo para móvil" width="220" /></a>
+      <strong>Demo on mobile</strong><br />
+      <a href="docs/images/readme/12-demo-vocabulary-mobile-light-en.webp"><img src="docs/images/readme/12-demo-vocabulary-mobile-light-en.webp" alt="Brighton vocabulary card and review ratings in the mobile demo" width="220" /></a>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
-      <strong>Portada en móvil</strong><br />
-      <a href="docs/images/readme/13-landing-mobile-light-es.webp"><img src="docs/images/readme/13-landing-mobile-light-es.webp" alt="Portada pública de Lexora en móvil y en español" width="220" /></a>
+      <strong>Welcome on mobile</strong><br />
+      <a href="docs/images/readme/13-landing-mobile-light-es.webp"><img src="docs/images/readme/13-landing-mobile-light-es.webp" alt="Public Lexora homepage on mobile in Spanish" width="220" /></a>
     </td>
     <td width="50%" align="center" valign="top">
-      <strong>Inicio de sesión</strong><br />
-      <a href="docs/images/readme/14-login-desktop-light-es.webp"><img src="docs/images/readme/14-login-desktop-light-es.webp" alt="Pantalla de inicio de sesión de Lexora con acceso mediante Google en tema claro" width="100%" /></a>
+      <strong>Sign in</strong><br />
+      <a href="docs/images/readme/14-login-desktop-light-es.webp"><img src="docs/images/readme/14-login-desktop-light-es.webp" alt="Lexora sign-in page with Google sign-in in light mode" width="100%" /></a>
     </td>
   </tr>
 </table>
 
 </details>
 
-## Qué puedes hacer
+## Features
 
-| Función | Cómo se usa |
+| Feature | What you can do |
 | --- | --- |
-| **Cursos de idiomas** | Crea un curso vacío con su nombre y el idioma que quieras estudiar. Cambia de curso desde el selector. Cada uno tiene sus propios mazos, tarjetas, progreso y límites diarios. |
-| **Biblioteca de tarjetas** | Agrupa contenido en mazos y clasifícalo con etiquetas, categorías y niveles del MCER de A1 a C2. Un concepto puede tener tarjetas de reconocimiento, recuperación o huecos. |
-| **Estudio programado** | Abre la cola del día, revela la respuesta y elige **Otra vez**, **Difícil**, **Bien** o **Fácil**. FSRS calcula el siguiente repaso para esa tarjeta. Puedes pausar la sesión y retomarla. |
-| **Estudio libre** | Practica desde un mazo o elige varios. Puedes escribir tu respuesta antes de revelarla y marcar tarjetas para volver a intentarlas en una ronda al terminar. El resumen muestra el tiempo y las tarjetas vistas. |
-| **Historial y estadísticas** | Filtra los repasos y consulta la actividad, el tiempo registrado, las tarjetas difíciles y los próximos vencimientos del curso activo. |
-| **Mazos de destrezas B1** | Importa tarjetas que comparten una lectura o grabación y practica con respuestas breves, opciones, consignas orales o escritas y modelos de pronunciación, según el mazo. |
+| **Courses and decks** | Organise vocabulary, grammar and phrases by course, deck, tag and CEFR level. Create recognition, recall and fill-in-the-blank cards from the same concept. |
+| **Scheduled reviews** | Start with the cards due today, reveal each answer and choose **Again**, **Hard**, **Good** or **Easy**. FSRS uses that rating to schedule the next review. Sessions can be paused and resumed. |
+| **Free practice** | Choose a deck, write an answer before revealing the card and flag cards to revisit at the end of the session. Free practice leaves your review schedule intact. |
+| **Bulk imports** | Import TXT or CSV files, or paste a list. Preview the column mapping, validate rows and detect duplicates before creating or updating a deck. |
+| **B1 skills decks** | Practise reading, listening, writing, speaking and pronunciation with cards that can share passages and recordings. A listening mock test offers two plays per audio block. |
+| **Progress and portability** | Filter history and statistics by deck or period. See review activity, observed recall, difficult cards and upcoming reviews. Export data or restore a complete backup with audio samples. |
 
-Cada tarjeta tiene su propio estado de memoria. Por ejemplo, puedes practicar el significado de *warm up* con una tarjeta y recuperar la expresión en inglés con otra. Cada una avanza según tus respuestas.
+Lexora is installable as a progressive web app. Study and synchronisation require a connection. [Installation guide](docs/PWA.md) · [Export and restore](docs/DATA_EXPORT.md)
 
-## Importa un tema completo
+### Import a deck
 
-1. En **Importar**, elige una plantilla de vocabulario, gramática o frases. Puedes descargar el CSV de ejemplo o copiar un prompt para ChatGPT con el tema, el nivel, la cantidad y el idioma de las respuestas.
-2. Sube un TXT o CSV en UTF-8, o pega el contenido directamente. Cada fila contiene frente, reverso y etiquetas. La vista previa permite revisar el mapeo de columnas, las filas válidas y los posibles duplicados.
-3. Selecciona un mazo o créalo en el asistente. En **Editar mazo**, **Añadir** omite los frentes repetidos. **Reemplazar** pide confirmación y actualiza el contenido de ese mazo conservando el historial de las tarjetas anteriores.
+In **Import**, pick a vocabulary, grammar or phrase template. Upload or paste UTF-8 content, review the mapped columns and choose a destination deck. **Append** skips duplicate fronts. **Replace** asks for confirmation and preserves the review history of the previous cards.
 
-Este CSV importa una tarjeta de vocabulario con pronunciación orientativa y significado en castellano. Después de la directiva empiezan las tarjetas.
+This CSV adds an English travel term with its definition and a tag.
 
 ```csv
 #separator:comma
-Warm up (uórm ap),Calentar antes de hacer ejercicio.,sports verbs
+Return ticket,A ticket for a trip there and back,travel
 ```
 
-[Formato, columnas y manejo de duplicados](docs/IMPORT_FORMAT.md)
+[TXT and CSV formats](docs/IMPORT_FORMAT.md) · [B1 skills deck format](docs/IMPORT_FORMAT.md#mazos-de-destrezas-b1)
 
-Para preparar materiales con fuentes y modelos, usa **Importar → Mazos de destrezas B1**. Puedes partir de una plantilla o abrir un archivo `.lexora.json`. En un mazo de Listening con grabaciones, el simulacro agrupa las preguntas por audio y ofrece dos escuchas por bloque. [Formato de los mazos de destrezas B1](docs/IMPORT_FORMAT.md#mazos-de-destrezas-b1)
+## Architecture
 
-## Instalación y copias de tus datos
+Lexora is a modular monolith built with Next.js App Router. The presentation layer calls application use cases, and the domain holds learning rules and data structures. Infrastructure adapters implement database access and spaced repetition. ESLint checks the dependency boundaries.
 
-- **Instala Lexora** desde un navegador compatible para abrirla desde su icono en el móvil o escritorio. Para estudiar y sincronizar hace falta conexión. [Guía de la aplicación instalable](docs/PWA.md)
-- **Descarga tus datos** desde Ajustes en JSON o CSV. La copia completa incluye cursos, mazos, tarjetas, progreso, historial, preferencias y los audios modelo de tus mazos. Puedes revisar una copia y restaurarla en la misma cuenta, lo que sustituye sus datos actuales tras la confirmación. [Exportación y restauración](docs/DATA_EXPORT.md)
+```mermaid
+flowchart LR
+    UI["Study screen"] --> Review["Record review use case"]
+    Review --> Scheduler["FSRS scheduler adapter"]
+    Review --> DB["PostgreSQL review transaction"]
+```
 
-## In English
+- **Card-level learning state.** Recognising a word and recalling it in English are separate skills. Each card tracks its own progress and next review date.
+- **Reliable review writes.** The server uses its clock to schedule reviews and checks the course's daily limits. PostgreSQL commits the rating and learning state in one transaction. Retrying a confirmed write returns the same result.
+- **Private workspaces.** Supabase Auth manages sessions, and PostgreSQL row-level security scopes records to their owners. The service worker caches public assets only.
 
-Lexora helps you organise vocabulary, grammar and phrases into language courses and decks. Try the Brighton demo without signing up to review a card, complete a grammar exercise and listen to a station announcement. With a Google account, you can build your own decks, practise freely or follow an FSRS review schedule and track your progress. [Open Lexora in English](https://lexora-one-alpha.vercel.app/en) · [Try the English demo](https://lexora-one-alpha.vercel.app/en/demo)
+[Architecture and modules](docs/ARCHITECTURE.md) · [FSRS integration](docs/FSRS.md) · [Data model](docs/DATA_MODEL.md) · [Security](docs/SECURITY.md)
 
-## Arranque local
+### Technology stack
 
-Necesitas **Node.js 24** (versión exacta en [`.nvmrc`](.nvmrc)), **pnpm** (versión en [`package.json`](package.json)) y **Docker** en ejecución. Los comandos se ejecutan en la raíz del repositorio.
+| Area | Technology |
+| --- | --- |
+| Web application | Next.js 16 App Router, React 19, TypeScript |
+| Interface | Tailwind CSS 4, next-intl, installable PWA |
+| Persistence and authentication | Supabase Auth, Google OAuth, PostgreSQL, row-level security |
+| Review scheduling and imports | ts-fsrs, Papa Parse, Zod |
+| Testing and delivery | Vitest, pgTAP, Playwright, GitHub Actions, Vercel |
+
+## Local development
+
+Use Node.js 24 (see [`.nvmrc`](.nvmrc)), the pnpm version pinned in [`package.json`](package.json) and a running Docker engine.
 
 ```bash
+git clone https://github.com/JoanOliver04/lexora.git
+cd lexora
 pnpm install --frozen-lockfile
 pnpm db:start
 ```
 
-Copia `.env.example` a `.env.local` con `cp .env.example .env.local` en Bash o `Copy-Item .env.example .env.local` en PowerShell. Rellena `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` con la URL y la clave *publishable* que muestra Supabase local.
+Copy `.env.example` to `.env.local` with `cp .env.example .env.local` in Bash or `Copy-Item .env.example .env.local` in PowerShell. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to the URL and publishable key printed by local Supabase.
 
 ```bash
 pnpm dev
 ```
 
-Abre [Lexora local](http://localhost:3000/es), crea una cuenta de prueba y completa el alta del curso. Para aplicar migraciones pendientes a una base local existente, usa `pnpm exec supabase migration up --local`. Reserva `pnpm db:reset` para una base local desechable, ya que elimina su contenido.
+Open [Lexora locally](http://localhost:3000/en) or [run the local demo](http://localhost:3000/en/demo). For account setup and local test environments, see the [workflow guide](docs/WORKFLOW.md). Apply pending migrations to an existing local database with `pnpm exec supabase migration up --local`.
 
-### Pruebas y comprobaciones
+## Quality checks
 
-| Comando | Qué comprueba |
+| Command | What it checks |
 | --- | --- |
-| `pnpm check` | Formato, lint, TypeScript, contraste, pruebas de aplicación, verificación de copias y build. |
-| `pnpm db:test` | Esquema, permisos y aislamiento de datos con pgTAP. |
-| `pnpm e2e` | Flujos en Chromium de escritorio y móvil emulado con el build de producción y Supabase local. |
-| `pnpm e2e:compat` | Flujos críticos en Firefox y WebKit. |
-| `pnpm ops:recovery:verify` | Ensayo de recuperación con Auth y políticas de acceso en bases locales desechables. |
+| `pnpm check` | Formatting, linting, types, contrast, application tests, backup tools and a production build |
+| `pnpm db:test` | Database invariants and account isolation with pgTAP |
+| `pnpm e2e` | Desktop and emulated mobile Chromium flows against a production build and local Supabase |
+| `pnpm e2e:compat` | Critical flows in Firefox and WebKit |
+| `pnpm ops:recovery:verify` | Recovery with authentication and access policies on disposable local databases |
 
-Para Playwright, instala los navegadores con `pnpm exec playwright install chromium firefox webkit`. Las pruebas de navegador usan la app en el puerto `3100` y Supabase en el `54321`. [Flujo de trabajo y entornos](docs/WORKFLOW.md)
+Install the test browsers with `pnpm exec playwright install chromium firefox webkit`. Browser tests use port `3100` for Lexora and `54321` for Supabase. GitHub Actions runs the checks, and Vercel deploys from `main`. [CI runs](https://github.com/JoanOliver04/lexora/actions/workflows/ci.yml) · [Environments and deployment](docs/DEPLOYMENT_SECURITY.md)
 
-## Cómo está construida
+## Documentation
 
-Lexora es un monolito modular con **Next.js App Router**, **React** y **TypeScript**. Usa Tailwind CSS para la interfaz y next-intl para español e inglés. **Supabase** proporciona PostgreSQL y autenticación. Las políticas de acceso por fila (RLS) controlan el acceso a los datos de cada cuenta. GitHub Actions ejecuta la integración continua y Vercel despliega desde `main`. [Arquitectura y módulos](docs/ARCHITECTURE.md)
-
-El adaptador de estudio encapsula [`ts-fsrs`](https://github.com/open-spaced-repetition/ts-fsrs). El dominio conserva un `LearningState` por tarjeta y registra cada valoración en `ReviewLog`. PostgreSQL guarda ambos cambios en una transacción y aplica los límites del curso al confirmar el repaso. Los reintentos de un guardado recuperan el mismo resultado. [Modelo de datos](docs/DATA_MODEL.md) · [Planificador y guardado](docs/FSRS.md)
-
-| Si buscas… | Consulta |
+| Topic | References |
 | --- | --- |
-| Estado del proyecto y verificaciones | [Estado actual](docs/STATUS.md) · [Evidencia de entrega](docs/evidence/LEX-1.0-personal-acceptance.md) |
-| Historial, tiempo y previsión | [Estadísticas](docs/STATISTICS.md) · [Glosario](docs/GLOSSARY.md) |
-| Acceso, sesiones y protección del despliegue | [Google Auth](docs/GOOGLE_SIGN_IN.md) · [Seguridad de aplicación](docs/SECURITY.md) · [Seguridad de despliegue](docs/DEPLOYMENT_SECURITY.md) · [Control de abuso](docs/ANTI_ABUSE.md) |
-| Conservación, borrado y recuperación | [Ciclo de vida de los datos](docs/DATA_LIFECYCLE.md) · [Recuperación operativa](docs/BACKUP_RECOVERY.md) |
-| Decisiones y mantenimiento | [ADR](docs/adrs/) · [Preguntas abiertas](docs/OPEN_QUESTIONS.md) · [Informes de pruebas](docs/evidence/) · [Instrucciones del repositorio](CLAUDE.md) |
+| Project status | [Current status](docs/STATUS.md) · [Release acceptance evidence](docs/evidence/LEX-1.0-personal-acceptance.md) |
+| Study data | [Statistics](docs/STATISTICS.md) · [Glossary](docs/GLOSSARY.md) |
+| Authentication and safeguards | [Google sign-in](docs/GOOGLE_SIGN_IN.md) · [Abuse prevention](docs/ANTI_ABUSE.md) |
+| Data maintenance | [Data lifecycle](docs/DATA_LIFECYCLE.md) · [Backup recovery](docs/BACKUP_RECOVERY.md) |
+| Engineering decisions | [Architecture decision records](docs/adrs/) · [Open questions](docs/OPEN_QUESTIONS.md) · [Test evidence](docs/evidence/) · [Repository guidelines](CLAUDE.md) |
 
-## Licencia
+## Author and licence
 
-La licencia está pendiente de decisión. [Política de contenido](docs/CONTENT_POLICY.md)
+Built by **Joan Oliver** for **JVOR Studios**. [GitHub](https://github.com/JoanOliver04) · [Portfolio](https://joan-portfolio-alpha.vercel.app/en#lexora)
 
-© 2026 JVOR Studios. Todos los derechos reservados.
+A licence has yet to be selected. [Content policy](docs/CONTENT_POLICY.md)
+
+© 2026 JVOR Studios. All rights reserved.
