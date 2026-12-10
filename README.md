@@ -32,25 +32,129 @@ Al terminar verás tus aciertos y el intervalo de repaso que FSRS calcula para l
 
 ## Capturas de Lexora
 
-Las capturas muestran un curso de inglés con contenido de ejemplo. Pulsa una imagen para verla a tamaño completo.
+Las 18 capturas están en modo claro. Puedes abrir cualquiera a tamaño completo.
 
 <p align="center">
-  <a href="docs/evidence/assets/readme-hoy.webp"><img src="docs/evidence/assets/readme-hoy.webp" alt="Panel Hoy en escritorio con cuatro tarjetas pendientes y accesos a estudio, mazos e importación" width="100%" /></a>
+  <a href="docs/images/readme/01-landing-desktop-light-en.webp"><img src="docs/images/readme/01-landing-desktop-light-en.webp" alt="Portada pública de Lexora con la demo de Brighton" width="100%" /></a>
 </p>
 
 <table>
   <tr>
-    <td width="50%" align="center" valign="top"><strong>Mazos</strong><br /><a href="docs/images/readme/03-decks-desktop-dark-es.webp"><img src="docs/images/readme/03-decks-desktop-dark-es.webp" alt="Biblioteca de mazos con buscador, filtros y formulario de creación" width="100%" /></a></td>
-    <td width="50%" align="center" valign="top"><strong>Conceptos</strong><br /><a href="docs/images/readme/04-concepts-desktop-dark-en.webp"><img src="docs/images/readme/04-concepts-desktop-dark-en.webp" alt="Biblioteca de conceptos en inglés con un formulario para añadir vocabulario" width="100%" /></a></td>
+    <td width="50%" align="center" valign="top">
+      <strong>Hoy</strong><br />
+      <a href="docs/images/readme/01-today-desktop-es.webp"><img src="docs/images/readme/01-today-desktop-es.webp" alt="Panel Hoy con cuatro tarjetas pendientes y accesos a estudio, mazos e importación" width="100%" /></a>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <strong>Preparar un repaso de Verbs</strong><br />
+      <a href="docs/images/readme/15-verbs-session-setup-desktop-light-es.webp"><img src="docs/images/readme/15-verbs-session-setup-desktop-light-es.webp" alt="Preparación del repaso con el mazo Verbs como única selección" width="100%" /></a>
+    </td>
   </tr>
 </table>
 
 <details>
-<summary>Ver un repaso en móvil</summary>
+<summary>Repaso de Verbs y estadísticas</summary>
+
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <strong>Tarjeta de repaso de Verbs</strong><br />
+      <a href="docs/images/readme/16-verbs-review-card-desktop-light-es.webp"><img src="docs/images/readme/16-verbs-review-card-desktop-light-es.webp" alt="Tarjeta de recuperación activa antes de que Lexora revele el verbo en inglés" width="100%" /></a>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <strong>Respuesta e intervalos de repaso</strong><br />
+      <a href="docs/images/readme/17-verbs-review-answer-desktop-light-es.webp"><img src="docs/images/readme/17-verbs-review-answer-desktop-light-es.webp" alt="Respuesta revelada con pronunciación, las cuatro valoraciones FSRS y sus intervalos estimados" width="100%" /></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <strong>Estadísticas de Verbs</strong><br />
+      <a href="docs/images/readme/18-verbs-statistics-desktop-light-es.webp"><img src="docs/images/readme/18-verbs-statistics-desktop-light-es.webp" alt="Estadísticas del mazo Verbs de los últimos 30 días con repasos, recuerdo observado y distribución de valoraciones" width="100%" /></a>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <strong>Repaso en móvil</strong><br />
+      <a href="docs/images/readme/02-study-guide-mobile-light-es.webp"><img src="docs/images/readme/02-study-guide-mobile-light-es.webp" alt="Tarjeta de vocabulario revelada y las cuatro valoraciones de repaso en la guía de estudio para móvil" width="220" /></a>
+    </td>
+  </tr>
+</table>
+
+</details>
+
+<details>
+<summary>Demo de Brighton</summary>
+
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <strong>Demo · vocabulario</strong><br />
+      <a href="docs/images/readme/04-demo-vocabulary-desktop-light-en.webp"><img src="docs/images/readme/04-demo-vocabulary-desktop-light-en.webp" alt="Demo de Brighton con una tarjeta de vocabulario revelada y las cuatro valoraciones de repaso" width="100%" /></a>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <strong>Demo · gramática</strong><br />
+      <a href="docs/images/readme/05-demo-grammar-desktop-light-en.webp"><img src="docs/images/readme/05-demo-grammar-desktop-light-en.webp" alt="Ejercicio de completar una frase en la demo de Brighton, con corrección de la respuesta" width="100%" /></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <strong>Demo · escucha</strong><br />
+      <a href="docs/images/readme/06-demo-listening-desktop-light-en.webp"><img src="docs/images/readme/06-demo-listening-desktop-light-en.webp" alt="Anuncio de estación con audio, transcripción y opciones de andén" width="100%" /></a>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <strong>Demo · resultados</strong><br />
+      <a href="docs/images/readme/07-demo-results-3-of-3-desktop-light-en.webp"><img src="docs/images/readme/07-demo-results-3-of-3-desktop-light-en.webp" alt="Resultados de la demo de Brighton con las respuestas y el intervalo hasta el siguiente repaso según FSRS" width="100%" /></a>
+    </td>
+  </tr>
+</table>
+
+</details>
+
+<details>
+<summary>Biblioteca y ayuda</summary>
+
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <strong>Mazos</strong><br />
+      <a href="docs/images/readme/03-decks-desktop-light-en.webp"><img src="docs/images/readme/03-decks-desktop-light-en.webp" alt="Biblioteca con mazos de viajes, gramática y escucha, y el formulario para crear un mazo" width="100%" /></a>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <strong>Conceptos</strong><br />
+      <a href="docs/images/readme/09-concepts-desktop-light-en.webp"><img src="docs/images/readme/09-concepts-desktop-light-en.webp" alt="Biblioteca con ejemplos de vocabulario y gramática B1, y el formulario para crear un concepto" width="100%" /></a>
+    </td>
+  </tr>
+</table>
 
 <p align="center">
-  <a href="docs/evidence/assets/readme-estudio-movil.webp"><img src="docs/evidence/assets/readme-estudio-movil.webp" width="260" alt="Tarjeta de gramática revelada en modo oscuro con las cuatro valoraciones de FSRS" /></a>
+  <strong>Guía de estudio</strong><br />
+  <a href="docs/images/readme/10-help-desktop-light-en.webp"><img src="docs/images/readme/10-help-desktop-light-en.webp" alt="Guía de la app para crear una tarjeta, repasarla y consultar el progreso" width="72%" /></a>
 </p>
+
+</details>
+
+<details>
+<summary>Lexora en móvil y pantalla de acceso</summary>
+
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <strong>Hoy en móvil</strong><br />
+      <a href="docs/images/readme/11-today-mobile-light-es.webp"><img src="docs/images/readme/11-today-mobile-light-es.webp" alt="Panel Hoy en móvil y tema claro, con accesos rápidos para estudiar e importar" width="220" /></a>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <strong>Demo en móvil</strong><br />
+      <a href="docs/images/readme/12-demo-vocabulary-mobile-light-en.webp"><img src="docs/images/readme/12-demo-vocabulary-mobile-light-en.webp" alt="Tarjeta de vocabulario de Brighton y valoraciones de repaso en la demo para móvil" width="220" /></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <strong>Portada en móvil</strong><br />
+      <a href="docs/images/readme/13-landing-mobile-light-es.webp"><img src="docs/images/readme/13-landing-mobile-light-es.webp" alt="Portada pública de Lexora en móvil y en español" width="220" /></a>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <strong>Inicio de sesión</strong><br />
+      <a href="docs/images/readme/14-login-desktop-light-es.webp"><img src="docs/images/readme/14-login-desktop-light-es.webp" alt="Pantalla de inicio de sesión de Lexora con acceso mediante Google en tema claro" width="100%" /></a>
+    </td>
+  </tr>
+</table>
 
 </details>
 
