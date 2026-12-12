@@ -214,7 +214,8 @@ jobs:
       - name: Bibliotecas de Firefox y WebKit
         # Regional Ubuntu mirrors have stalled this job before the tests start.
         # Use independent HTTPS mirrors with the runner's signed Ubuntu sources.
-        timeout-minutes: 5
+        # A slow mirror can keep downloading all the browser libraries beyond 5 minutes.
+        timeout-minutes: 12
         run: |
           printf '%s\tpriority:%s\n' \
             'https://mirrors.mit.edu/ubuntu/' 1 \
