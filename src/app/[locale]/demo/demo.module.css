@@ -545,6 +545,43 @@
   }
 }
 @media (max-width: 47.99rem) {
+  .footer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 0.5rem;
+    padding-block: 1.25rem calc(1.5rem + env(safe-area-inset-bottom));
+    text-align: center;
+    reading-flow: grid-rows;
+  }
+  .footer > fieldset {
+    grid-row: 1;
+    width: min(100%, 22rem);
+  }
+  .footer legend {
+    margin-inline: auto;
+  }
+  .footer fieldset > div {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(5.5rem, 100%), 1fr));
+    gap: 0.375rem;
+  }
+  .footer fieldset label {
+    justify-content: center;
+    gap: 0.375rem;
+    padding-inline: 0.25rem;
+  }
+  .footer > nav {
+    justify-content: center;
+    column-gap: 1rem;
+  }
+  .footer > p {
+    grid-row: 4;
+    width: 100%;
+    border-top: 1px solid var(--line);
+    padding-top: 1rem;
+    text-wrap: balance;
+  }
   .ticket {
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -570,8 +607,5 @@
   }
   .ticketRoute p {
     font-size: 1.4rem;
-  }
-  .footer {
-    align-items: flex-start;
   }
 }

@@ -143,6 +143,41 @@ test("switching language preserves the tab's demo while a new tab starts fresh",
   await expect(page.getByRole("heading", { name: "Before boarding" })).toBeVisible();
 });
 
+for (const locale of ["es", "en"] as const) {
+  test(`the demo footer keeps the theme first and copyright last on phones (${locale})`, async ({
+    page,
+  }) => {
+    await page.goto(`/${locale}/demo`);
+    const footer = page.getByRole("contentinfo");
+    await expect(footer.locator("nav a")).toHaveCount(2);
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [320, 360, 390, 430]) {
+      await page.setViewportSize({ width, height: 800 });
+      await expect
+        .poll(() =>
+          footer.evaluate((element) => {
+            const rect = (selector: string) =>
+              element.querySelector(selector)?.getBoundingClientRect();
+            const theme = rect("fieldset");
+            const back = rect(":scope > a");
+            const privacy = rect("nav a:first-child");
+            const terms = rect("nav a:last-child");
+            const copyright = rect("small");
+            if (!theme || !back || !privacy || !terms || !copyright) return false;
+            return (
+              theme.bottom <= back.top &&
+              back.bottom <= privacy.top &&
+              Math.abs(privacy.top - terms.top) < 1 &&
+              terms.bottom <= copyright.top &&
+              element.scrollWidth <= element.clientWidth
+            );
+          }),
+        )
+        .toBe(true);
+    }
+  });
+}
+
 test("the demo can be read and operated in light and dark themes at narrow widths", async ({
   page,
 }, info) => {
