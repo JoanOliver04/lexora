@@ -171,7 +171,6 @@ jobs:
   e2e:
     name: Extremo a extremo
     runs-on: ubuntu-24.04
-    # Leave room for the full suite after a slow browser dependency install.
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -212,37 +211,45 @@ jobs:
           echo "::error::supabase start fallo tras 3 intentos"
           exit 1
 
-      - name: Bibliotecas de Firefox y WebKit
-        # Regional Ubuntu mirrors have stalled this job before the tests start.
-        # Use independent HTTPS mirrors with the runner's signed Ubuntu sources.
-        # A slow mirror can keep downloading all the browser libraries beyond 5 minutes.
-        timeout-minutes: 12
+      # Las pruebas de exportación necesitan rutas locales de download.path().
+      - name: Instalar Chromium local
+        run: pnpm exec playwright install chromium
+
+      - name: Preparar los navegadores de Playwright
+        timeout-minutes: 8
         run: |
-          printf '%s\tpriority:%s\n' \
-            'https://mirrors.mit.edu/ubuntu/' 1 \
-            'https://mirror.csclub.uwaterloo.ca/ubuntu/' 2 \
-            'https://archive.ubuntu.com/ubuntu/' 3 \
-            | sudo tee /etc/apt/apt-mirrors.txt >/dev/null
-          for source in /etc/apt/sources.list /etc/apt/sources.list.d/ubuntu.sources; do
-            if [ -f "$source" ]; then
-              sudo sed -Ei 's~https?://([[:alnum:]-]+\.)*archive\.ubuntu\.com/ubuntu/?~mirror+file:/etc/apt/apt-mirrors.txt~g' "$source"
-            fi
-          done
+          # La imagen oficial incluye las bibliotecas de los tres motores.
+          # El servidor y las pruebas usan el mismo paquete del lockfile.
+          version=$(node -p "require('@playwright/test/package.json').version")
+          image="mcr.microsoft.com/playwright:v${version}-noble"
           for attempt in 1 2 3; do
-            if pnpm exec playwright install-deps firefox webkit; then
+            if timeout 140s docker pull "$image"; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep 5
+          done
+
+          # Solo el runner necesita acceso al servidor. La red compartida permite
+          # a los navegadores acceder a Next.js y Supabase por localhost.
+          docker run --detach --interactive --init --name lexora-browsers --network host \
+            --shm-size=1g --volume "$GITHUB_WORKSPACE/node_modules:/work/node_modules:ro" \
+            --workdir /work "$image" node node_modules/@playwright/test/cli.js \
+            run-server --host 127.0.0.1 --port 9321
+          for i in {1..30}; do
+            if docker logs lexora-browsers 2>&1 | grep -q 'Listening on ws://'; then
               exit 0
             fi
-            if [ "$attempt" -lt 3 ]; then sleep 5; fi
+            if [ "$(docker inspect -f '{{.State.Running}}' lexora-browsers)" != true ]; then break; fi
+            sleep 1
           done
+          docker logs lexora-browsers
           exit 1
-
-      - name: Instalar navegadores fijados por Playwright
-        run: pnpm exec playwright install chromium firefox webkit
 
       - name: Tests E2E
         run: pnpm e2e
 
       - name: Compatibilidad Firefox y WebKit
+        env:
+          PW_TEST_CONNECT_WS_ENDPOINT: ws://127.0.0.1:9321/
         run: pnpm e2e:compat
 
       - name: Acceso personal sin registro
@@ -254,7 +261,13 @@ jobs:
         run: pnpm exec playwright test --config playwright.preview.config.ts --retries=0
 
       - name: Google PKCE y cancelación sin credenciales reales
+        env:
+          PW_TEST_CONNECT_WS_ENDPOINT: ws://127.0.0.1:9321/
         run: pnpm e2e:google
+
+      - name: Detener el servidor de navegadores
+        if: always()
+        run: docker rm -f lexora-browsers || true
 
       - name: Guardar el informe si algo falla
         if: failure()
