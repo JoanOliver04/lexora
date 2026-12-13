@@ -211,6 +211,10 @@ jobs:
           echo "::error::supabase start fallo tras 3 intentos"
           exit 1
 
+      # Las pruebas de exportación necesitan rutas locales de download.path().
+      - name: Instalar Chromium local
+        run: pnpm exec playwright install chromium
+
       - name: Preparar los navegadores de Playwright
         timeout-minutes: 8
         run: |
@@ -232,7 +236,6 @@ jobs:
             run-server --host 127.0.0.1 --port 9321
           for i in {1..30}; do
             if docker logs lexora-browsers 2>&1 | grep -q 'Listening on ws://'; then
-              echo 'PW_TEST_CONNECT_WS_ENDPOINT=ws://127.0.0.1:9321/' >> "$GITHUB_ENV"
               exit 0
             fi
             if [ "$(docker inspect -f '{{.State.Running}}' lexora-browsers)" != true ]; then break; fi
@@ -245,6 +248,8 @@ jobs:
         run: pnpm e2e
 
       - name: Compatibilidad Firefox y WebKit
+        env:
+          PW_TEST_CONNECT_WS_ENDPOINT: ws://127.0.0.1:9321/
         run: pnpm e2e:compat
 
       - name: Acceso personal sin registro
@@ -256,6 +261,8 @@ jobs:
         run: pnpm exec playwright test --config playwright.preview.config.ts --retries=0
 
       - name: Google PKCE y cancelación sin credenciales reales
+        env:
+          PW_TEST_CONNECT_WS_ENDPOINT: ws://127.0.0.1:9321/
         run: pnpm e2e:google
 
       - name: Detener el servidor de navegadores
