@@ -21,6 +21,7 @@ function fixture(status: StudySession["status"] = "paused") {
     get: vi.fn().mockResolvedValue(session),
     create: vi.fn(),
     transition: vi.fn(),
+    lastReviewAt: vi.fn().mockResolvedValue(null),
     listOpen: vi.fn(),
   };
   const history: SessionHistoryRepository = {

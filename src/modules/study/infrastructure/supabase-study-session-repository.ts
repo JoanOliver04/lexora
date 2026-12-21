@@ -28,6 +28,18 @@ export function createSupabaseStudySessionRepository(
   activeCourseId?: string,
 ): StudySessionRepository {
   return {
+    async lastReviewAt({ ownerId, sessionId }) {
+      const { data, error } = await client
+        .from("review_logs")
+        .select("reviewed_at")
+        .eq("owner_id", ownerId)
+        .eq("study_session_id", sessionId)
+        .order("reviewed_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      if (error) throw studyErrorFrom(error, "No se pudo verificar el ultimo repaso de la sesion");
+      return data ? new Date(data.reviewed_at) : null;
+    },
     async listOpen({ ownerId, courseId }) {
       const { data, error } = await client
         .from("study_sessions")

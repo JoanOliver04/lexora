@@ -15,6 +15,8 @@ import {
 } from "@/modules/study/application/rating-interval-preview";
 import { V1_SCHEDULER_CONFIG } from "@/modules/study/domain/scheduler-config";
 
+import { readRevision, readShownAt } from "./review-fields";
+
 export interface RevealFormState {
   content?: StudyCardContent;
   preview?: RatingIntervalPreview;
@@ -37,6 +39,10 @@ export async function revealStudyCardAction(
   if (!context) redirect(`/${locale}/login`);
   try {
     const now = context.clock.now();
+    const shownAt = readShownAt(data);
+    const revision = readRevision(data);
+    const presented =
+      shownAt !== undefined && revision !== undefined ? { shownAt, revision } : undefined;
     const result = await revealStudySessionCard(
       context.sessions,
       context.dailyQueue,
@@ -45,6 +51,7 @@ export async function revealStudyCardAction(
         ownerId: context.ownerId,
         sessionId: data.get("sessionId"),
         practiceItemId: data.get("practiceItemId"),
+        ...(presented ? { presented } : {}),
         now,
         timeZone: context.timeZone,
       },
@@ -56,6 +63,8 @@ export async function revealStudyCardAction(
       now,
       config: V1_SCHEDULER_CONFIG,
     });
+    if (preview.ok && presented && preview.preview.revision !== presented.revision)
+      return { error: "card-changed" };
     return preview.ok
       ? {
           content: result.content,

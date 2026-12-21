@@ -48,6 +48,7 @@ function mount(
         {...(session ? { session } : {})}
         card={{
           practiceItemId: itemId,
+          shownAt: 1791280800000,
           revision: null,
           prompt: {
             mode: content.mode,
@@ -205,6 +206,7 @@ describe("study reveal and rating controls", () => {
       practiceItemId: "item",
       idempotencyKey: reviewKey,
       expectedRevision: "new",
+      shownAt: "1791280800000",
       durationMs: expect.stringMatching(/^\d+$/),
       rating: "good",
     });
@@ -212,6 +214,8 @@ describe("study reveal and rating controls", () => {
     const data = reveal.mock.calls[0]![1] as FormData;
     expect(data.get("sessionId")).toBe("session");
     expect(data.get("practiceItemId")).toBe("item");
+    expect(data.get("shownAt")).toBe("1791280800000");
+    expect(data.get("expectedRevision")).toBe("new");
     expect(data.get("ownerId")).toBeNull();
   });
   it("keeps the front and ratings disabled after repeated failures and retries the same IDs", async () => {
@@ -235,6 +239,8 @@ describe("study reveal and rating controls", () => {
     reveal.mockResolvedValue({ error: "card-changed" });
     mount();
     fireEvent.click(screen.getByRole("button", { name: "Revelar respuesta" }));
+    expect(await screen.findByRole("button", { name: /Recargar sesi/ })).toBeEnabled();
+    expect(screen.queryByRole("button", { name: /Reintentar revelado/ })).toBeNull();
     fireEvent.click(await screen.findByRole("button", { name: "Recargar sesión" }));
     expect(refresh).toHaveBeenCalledTimes(1);
     expect(screen.getByRole("button", { name: "Bien" })).toBeDisabled();

@@ -3,6 +3,7 @@ import {
   type PracticeItemContent,
   type PracticeItemPromptContent,
 } from "@/modules/library/application/practice-item-content";
+import { resolvePresentedCard, type PresentedCard } from "./presented-card";
 import type { DailyQueueRepository } from "./daily-queue";
 import { getStudySession, type StudySessionRepository } from "./study-session";
 
@@ -24,6 +25,7 @@ export { REVIEW_RATINGS, type ReviewRating } from "@/modules/study/domain/memory
 export interface StudyCard {
   practiceItemId: string;
   revision: number | null;
+  shownAt?: number;
   prompt: PracticeItemPromptContent;
 }
 
@@ -48,6 +50,7 @@ export async function getStudySessionCard(
       card = {
         practiceItemId: first.practiceItemId,
         revision: first.revision,
+        shownAt: input.now.getTime(),
         prompt: practiceItemPromptFrom(content),
       };
   }
@@ -67,15 +70,21 @@ export async function revealStudySessionCard(
     ownerId: string;
     sessionId: unknown;
     practiceItemId: unknown;
+    presented?: PresentedCard;
     now: Date;
     timeZone: string;
   },
 ): Promise<RevealStudyCardResult> {
   const result = await getStudySession(sessions, queue, input, "first");
   if (!result.ok) return result;
-  const first = result.queue?.entries[0];
-  if (!first || first.practiceItemId !== input.practiceItemId)
-    return { ok: false, reason: "card-changed" };
+  const first = await resolvePresentedCard(
+    sessions,
+    queue,
+    result.session,
+    result.queue?.entries[0],
+    input,
+  );
+  if (!first) return { ok: false, reason: "card-changed" };
   const content = await cards.findContent({
     ownerId: input.ownerId,
     courseId: result.session.courseId,

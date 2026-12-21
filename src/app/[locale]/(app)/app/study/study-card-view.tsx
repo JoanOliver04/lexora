@@ -175,6 +175,7 @@ function StudyCardControls({
     revealWithRecovery,
     {},
   );
+  const [shownAt] = useState(card.shownAt);
   const [rating, setRating] = useState<ReviewRating | null>(null);
   const [showIntervals, setShowIntervals] = useState(initialShowIntervals);
   const answerHeading = useRef<HTMLHeadingElement>(null);
@@ -281,7 +282,7 @@ function StudyCardControls({
           )}
         </div>
       )}
-      {!state.content && (
+      {!state.content && (!state.error || state.error === "generic") && (
         <form
           action={action}
           onSubmit={(event) => {
@@ -292,19 +293,21 @@ function StudyCardControls({
           <input type="hidden" name="locale" value={locale} />
           <input type="hidden" name="sessionId" value={sessionId} />
           <input type="hidden" name="practiceItemId" value={card.practiceItemId} />
+          <input type="hidden" name="shownAt" value={shownAt} />
+          <input type="hidden" name="expectedRevision" value={card.revision ?? "new"} />
           <Button
             data-study-shortcut="Space"
             aria-keyshortcuts="Space"
             type="submit"
             disabled={pending || !online}
-            aria-describedby="study-recall-hint"
+            aria-describedby={state.error ? "study-reveal-error" : "study-recall-hint"}
             className="w-full"
           >
             {t(pending ? "revealing" : state.error ? "retryReveal" : "reveal")}
           </Button>
         </form>
       )}
-      {!state.content && (
+      {!state.content && !state.error && (
         <p id="study-recall-hint" className="text-sm text-(--color-ink-muted)">
           {t("revealHint")}
         </p>
@@ -408,6 +411,7 @@ function StudyCardControls({
         <input type="hidden" name="locale" value={locale} />
         <input type="hidden" name="sessionId" value={sessionId} />
         <input type="hidden" name="practiceItemId" value={card.practiceItemId} />
+        <input type="hidden" name="shownAt" value={shownAt} />
         <input type="hidden" name="idempotencyKey" value={state.reviewKey ?? ""} />
         <input type="hidden" name="expectedRevision" value={state.preview?.revision ?? "new"} />
         <input type="hidden" name="durationMs" ref={durationInput} />

@@ -50,6 +50,7 @@ function fixture() {
   let stored: StoredLearningState | null = null;
   const logs = new Map<string, ReplayLookup>();
   const sessions: StudySessionRepository = {
+    lastReviewAt: vi.fn().mockResolvedValue(null),
     listOpen: vi.fn(),
     transition: vi.fn(),
     get: vi.fn().mockResolvedValue(session),
@@ -136,6 +137,39 @@ function fixture() {
 }
 
 describe("saveSessionReview", () => {
+  it("can retry a new card after initialization succeeds but the first commit fails", async () => {
+    const f = fixture();
+    const intent = { ...input, shownAt: now.getTime() };
+    vi.mocked(f.committer.commit).mockRejectedValueOnce(
+      new StudyError("unavailable", "Commit interrupted"),
+    );
+    await expect(saveSessionReview(f, intent)).rejects.toThrow("Commit interrupted");
+    expect(f.getStored()).toMatchObject({ revision: 1, state: { phase: "new" } });
+    expect(f.logs.size).toBe(0);
+    expect(await saveSessionReview(f, intent)).toMatchObject({ ok: true, replayed: false });
+    expect(f.memory.create).toHaveBeenCalledTimes(1);
+    expect(f.logs.size).toBe(1);
+  });
+  it("saves the original card once when another step becomes due after reveal", async () => {
+    const f = fixture();
+    const later = new Date(now.getTime() + 60_000);
+    vi.mocked(f.queue.listEligibleItems).mockResolvedValue([
+      { practiceItemId: itemId, phase: null, dueAt: null, learningStateId: null, revision: null },
+      {
+        practiceItemId: "step",
+        phase: "learning",
+        dueAt: later,
+        learningStateId: "step-state",
+        revision: 2,
+      },
+    ]);
+    const intent = { ...input, now: later, shownAt: now.getTime() };
+    expect(await saveSessionReview(f, intent)).toMatchObject({ ok: true, replayed: false });
+    expect(f.scheduler.review).toHaveBeenCalledWith(expect.anything(), "good", later, input.config);
+    expect(await saveSessionReview(f, intent)).toMatchObject({ ok: true, replayed: true });
+    expect(f.committer.commit).toHaveBeenCalledTimes(1);
+    expect(f.logs.size).toBe(1);
+  });
   it("authorizes the saved scope, creates new memory only on rating, and confirms one atomic review", async () => {
     const f = fixture();
     expect(await saveSessionReview(f, input)).toEqual({

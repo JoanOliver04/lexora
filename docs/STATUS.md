@@ -1,5 +1,19 @@
 # Lexora — Estado actual
 
+## Tarjeta actual durante el estudio programado
+
+**LEX-23.16.** Si vence otro repaso mientras piensas o valoras la respuesta,
+puedes terminar la tarjeta que tienes delante. El siguiente turno recoge los
+repasos vencidos. Si la tarjeta ha cambiado en otra sesión o ha dejado de estar
+disponible, Lexora ofrece recargar. Ante un fallo temporal permite reintentar.
+
+La [PR #169](https://github.com/JoanOliver04/lexora/pull/169) cubre cinco
+combinaciones de vencimientos, conflictos y reintentos. En la
+[ejecución 50852737963](https://github.com/JoanOliver04/lexora/actions/runs/50852737963)
+pasaron 1.030 pruebas unitarias, 717 comprobaciones de base de datos y 73 pruebas
+de integración. En local pasaron las 135 pruebas de las seis suites de estudio
+seleccionadas. Sin migraciones ni cambios en FSRS.
+
 ## Guía de inicio y ayuda integrada
 
 **LEX-19.1 · Actualización de los tutoriales.** Desde Hoy o Ayuda, la guía ES/EN reúne nueve temas. La primera sesión conserva la tarjeta de ejemplo y explica cómo crear y repasar una tarjeta real. La ayuda incluye estudio libre, gestión de cursos, importación de mazos de destrezas B1, simulacro de Listening y restauración de copias. Las pantallas de estudio programado e importación conservan las instrucciones en contexto.

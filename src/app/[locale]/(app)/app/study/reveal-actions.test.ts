@@ -98,6 +98,20 @@ describe("read-only reveal action", () => {
       }),
     );
   });
+  it("withholds the answer if the revision changed before interval preview", async () => {
+    const data = form();
+    const shownAt = now.getTime() - 2000;
+    data.set("shownAt", String(shownAt));
+    data.set("expectedRevision", "new");
+    preview.mockResolvedValue({ ok: true, preview: { revision: 2, intervals: [] } });
+    expect(await revealStudyCardAction({}, data)).toEqual({ error: "card-changed" });
+    expect(reveal).toHaveBeenCalledWith(
+      {},
+      {},
+      {},
+      expect.objectContaining({ presented: { shownAt, revision: null }, now }),
+    );
+  });
   it("redirects expired identity with a safe locale before reading answers", async () => {
     context.mockResolvedValue(null);
     const data = form();

@@ -19,6 +19,7 @@ import type { DashboardDeck, TodayDashboardRepository } from "./today-dashboard"
 
 export type { StudyScope, StudySession };
 export interface StudySessionRepository {
+  lastReviewAt(input: { ownerId: string; sessionId: string }): Promise<Date | null>;
   get(input: { ownerId: string; sessionId: string }): Promise<StudySession | null>;
   create(input: {
     ownerId: string;
@@ -246,7 +247,7 @@ export async function getStudySession(
   const sessionId = parseStudySessionId(input.sessionId);
   if (!sessionId) return { ok: false, reason: "not-found" };
   const session = await sessions.get({ ownerId: input.ownerId, sessionId });
-  if (!session) return { ok: false, reason: "not-found" };
+  if (!session || session.ownerId !== input.ownerId) return { ok: false, reason: "not-found" };
   if (session.status !== "active") return { ok: true, session, queue: null };
   const result = await getDailyQueue(
     queue,
