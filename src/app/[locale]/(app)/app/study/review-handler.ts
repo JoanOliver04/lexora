@@ -8,6 +8,7 @@ import { saveSessionReview } from "@/modules/study/application/save-session-revi
 import { StudyError } from "@/modules/study/application/study-error";
 import { V1_SCHEDULER_CONFIG } from "@/modules/study/domain/scheduler-config";
 
+import { readRevision, readShownAt } from "./review-fields";
 import type { ReviewFormState } from "./review-state";
 
 export async function saveStudyReviewRequest(
@@ -22,7 +23,7 @@ export async function saveStudyReviewRequest(
       : routing.defaultLocale;
   const rawKey = data.get("idempotencyKey");
   const requestId = typeof rawKey === "string" && rawKey.length <= 128 ? rawKey : "";
-  const rawRevision = data.get("expectedRevision");
+  const shownAt = readShownAt(data);
   const rawDuration = data.get("durationMs");
   const durationMs =
     rawDuration === null
@@ -30,12 +31,7 @@ export async function saveStudyReviewRequest(
       : typeof rawDuration === "string" && /^\d{1,7}$/.test(rawDuration)
         ? Number(rawDuration)
         : Number.NaN;
-  const expectedRevision =
-    rawRevision === "new"
-      ? null
-      : typeof rawRevision === "string" && /^[1-9]\d*$/.test(rawRevision)
-        ? Number(rawRevision)
-        : undefined;
+  const expectedRevision = readRevision(data);
   let result;
   try {
     const context = await getStudyContextForCurrentUser();
@@ -56,6 +52,7 @@ export async function saveStudyReviewRequest(
         idempotencyKey: rawKey,
         rating: data.get("rating"),
         expectedRevision,
+        ...(shownAt !== undefined ? { shownAt } : {}),
         durationMs,
         now: context.clock.now(),
         timeZone: context.timeZone,

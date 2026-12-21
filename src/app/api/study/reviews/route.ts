@@ -1,7 +1,10 @@
 import { clientEnv } from "@/env/client";
 import { isPrivateAccessEnabled } from "@/composition/deployment";
 import { saveStudyReviewRequest } from "@/app/[locale]/(app)/app/study/review-handler";
-import { REVIEW_FIELDS } from "@/app/[locale]/(app)/app/study/review-fields";
+import {
+  OPTIONAL_REVIEW_FIELDS,
+  REVIEW_FIELDS,
+} from "@/app/[locale]/(app)/app/study/review-fields";
 import type { ReviewFormState } from "@/app/[locale]/(app)/app/study/review-state";
 
 const MAX_BYTES = 2048;
@@ -49,9 +52,11 @@ export async function POST(request: Request) {
       return reply({ error: "invalid-input", requestId: "" }, 400);
     data.set(name, params.get(name)!);
   }
-  const durations = params.getAll("durationMs");
-  if (durations.length > 1) return reply({ error: "invalid-input", requestId: "" }, 400);
-  if (durations[0] !== undefined) data.set("durationMs", durations[0]);
+  for (const name of OPTIONAL_REVIEW_FIELDS) {
+    const values = params.getAll(name);
+    if (values.length > 1) return reply({ error: "invalid-input", requestId: "" }, 400);
+    if (values[0] !== undefined) data.set(name, values[0]);
+  }
   const result = await saveStudyReviewRequest({}, data);
   return reply(
     result,

@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { VersionedSchedulerConfig } from "@/modules/study/domain/scheduler-config";
 import { MAX_REVIEW_DURATION_MS } from "@/modules/study/domain/study-time-estimate";
 import { confirmReview, type ReplayLookup, type ReviewCommitter } from "./confirm-review";
+import { resolvePresentedCard } from "./presented-card";
 import { getDailyQueue, type DailyQueueRepository } from "./daily-queue";
 import { ensureLearningState, type LearningStateRepository } from "./learning-state";
 import type { SpacedRepetitionScheduler } from "./spaced-repetition-scheduler";
@@ -59,6 +60,7 @@ export async function saveSessionReview(
     idempotencyKey: unknown;
     rating: unknown;
     expectedRevision: unknown;
+    shownAt?: number;
     durationMs?: unknown;
     now: Date;
     timeZone: string;
@@ -109,8 +111,21 @@ export async function saveSessionReview(
     "first",
   );
   if (!available.ok) return available;
-  if (available.queue.entries[0]?.practiceItemId !== intent.practiceItemId)
-    return rejectOrReplay("card-changed");
+  const front = await resolvePresentedCard(
+    ports.sessions,
+    ports.queue,
+    session,
+    available.queue.entries[0],
+    {
+      practiceItemId: intent.practiceItemId,
+      now: input.now,
+      timeZone: input.timeZone,
+      ...(input.shownAt === undefined
+        ? {}
+        : { presented: { shownAt: input.shownAt, revision: intent.expectedRevision } }),
+    },
+  );
+  if (!front) return rejectOrReplay("card-changed");
   const content = await ports.cards.findContent({
     ownerId: input.ownerId,
     courseId: session.courseId,

@@ -22,6 +22,7 @@ const session: StudySession = {
 const input = { ownerId: "owner", sessionId: session.id, now, timeZone: "Europe/Madrid" };
 function repositories() {
   const sessions: StudySessionRepository = {
+    lastReviewAt: vi.fn().mockResolvedValue(null),
     listOpen: vi.fn(),
     transition: vi.fn(),
     get: vi.fn().mockResolvedValue(session),
@@ -55,6 +56,66 @@ function repositories() {
   };
   return { sessions, queue, cards };
 }
+describe("a deadline while answering", () => {
+  const dueAt = new Date(now.getTime() + 60000);
+  function setup(phase: "learning" | "relearning" | "review", front: "review" | null) {
+    const ports = repositories();
+    vi.mocked(ports.queue.listEligibleItems).mockResolvedValue([
+      { practiceItemId: "step", phase, dueAt, learningStateId: "step-state", revision: 2 },
+      {
+        practiceItemId: "other",
+        phase: front,
+        dueAt: front ? now : null,
+        learningStateId: front ? "state" : null,
+        revision: front ? 1 : null,
+      },
+    ]);
+    return ports;
+  }
+  it.each([
+    ["learning", null],
+    ["learning", "review"],
+    ["relearning", null],
+    ["relearning", "review"],
+    ["review", null],
+  ] as const)("reveals the displayed card when %s overtakes %s", async (phase, front) => {
+    const { sessions, queue, cards } = setup(phase, front);
+    const shown = await getStudySessionCard(sessions, queue, cards, input);
+    if (!shown.ok || !shown.card?.shownAt) throw new Error("Missing front");
+    expect(shown.card.practiceItemId).toBe("other");
+    const { shownAt, revision, practiceItemId } = shown.card;
+    const result = await revealStudySessionCard(sessions, queue, cards, {
+      ...input,
+      now: dueAt,
+      practiceItemId,
+      presented: { shownAt, revision },
+    });
+    expect(result).toMatchObject({ ok: true, practiceItemId: "other" });
+    expect(cards.findContent).toHaveBeenLastCalledWith(
+      expect.objectContaining({ practiceItemId: "other" }),
+    );
+    const next = await getStudySessionCard(sessions, queue, cards, { ...input, now: dueAt });
+    expect(next.ok && next.card?.practiceItemId).toBe("step");
+  });
+  it("rejects stale revisions, impossible cutoffs, arbitrary items and intervening turns", async () => {
+    const { sessions, queue, cards } = setup("learning", null);
+    const reveal = (shownAt: number, revision: number | null = null, practiceItemId = "other") =>
+      revealStudySessionCard(sessions, queue, cards, {
+        ...input,
+        now: dueAt,
+        practiceItemId,
+        presented: { shownAt, revision },
+      });
+    const changed = { ok: false, reason: "card-changed" };
+    expect(await reveal(now.getTime() - 1)).toEqual(changed);
+    expect(await reveal(dueAt.getTime() + 1)).toEqual(changed);
+    expect(await reveal(now.getTime(), 2)).toEqual(changed);
+    expect(await reveal(now.getTime(), null, "unrelated")).toEqual(changed);
+    vi.mocked(sessions.lastReviewAt).mockResolvedValue(new Date(now.getTime() + 1));
+    expect(await reveal(now.getTime())).toEqual(changed);
+    expect(cards.findContent).not.toHaveBeenCalled();
+  });
+});
 describe("getStudySessionCard", () => {
   it.each(["learning", "relearning"] as const)(
     "reconstructs %s before, at and after its server deadline while other work stays available",
@@ -101,6 +162,7 @@ describe("getStudySessionCard", () => {
     expect(result.ok && result.card).toEqual({
       practiceItemId: "review",
       revision: 1,
+      shownAt: now.getTime(),
       prompt: { mode: "cloze", promptText: "I ___ to work.", hintText: "A verb" },
     });
     expect(cards.findContent).toHaveBeenCalledExactlyOnceWith({

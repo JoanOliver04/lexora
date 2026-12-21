@@ -61,6 +61,8 @@ export interface DailyQueueInput {
   ownerId: string;
   courseId: string;
   deckIds?: string[] | null;
+  /** Earlier cutoff for due items only. Today's limits always use now. */
+  dueThrough?: Date;
   now: Date;
   timeZone: string;
 }
@@ -86,7 +88,11 @@ export async function getQueueAvailability(
   const course = { ownerId: input.ownerId, courseId: input.courseId };
   const limits = await repository.getCourseLimits(course);
   if (!limits) return { ok: false, reason: "not-found" } as const;
-  const scope = { ...course, deckIds: input.deckIds ?? null, now: input.now };
+  const scope = {
+    ...course,
+    deckIds: input.deckIds ?? null,
+    now: input.dueThrough && input.dueThrough < input.now ? input.dueThrough : input.now,
+  };
   const [inventory, activity] = await Promise.all([
     repository.countEligibleItems(scope, includeDifficulty),
     repository.countTodayActivity({ ...course, dayStart, dayEnd }),

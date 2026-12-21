@@ -1,4 +1,4 @@
-import { REVIEW_FIELDS } from "./review-fields";
+import { OPTIONAL_REVIEW_FIELDS, REVIEW_FIELDS } from "./review-fields";
 import type { ReviewFormState } from "./review-state";
 
 export const REVIEW_TIMEOUT_MS = 15_000;
@@ -26,8 +26,10 @@ export async function submitStudyReview(
     });
     const body = new URLSearchParams();
     for (const name of REVIEW_FIELDS) body.set(name, String(data.get(name) ?? ""));
-    const duration = data.get("durationMs");
-    if (typeof duration === "string" && duration !== "") body.set("durationMs", duration);
+    for (const name of OPTIONAL_REVIEW_FIELDS) {
+      const value = data.get(name);
+      if (typeof value === "string" && value !== "") body.set(name, value);
+    }
     // Fetch and validate on demand. Start both together so loading the schema
     // does not delay sending the first rating.
     const [response, { reviewResponseSchema }] = await Promise.race([

@@ -895,6 +895,38 @@ describe.skipIf(!enabled)("Session reviews against local Supabase", () => {
         practiceItemId: stepItem,
         revision: 2,
       });
+      // A limit change still wins. Once eligible again, finishing the visible
+      // card must neither consume the overdue step nor count a retry twice.
+      const held = {
+        ...request(),
+        sessionId: stepSession,
+        practiceItemId: otherItem,
+        idempotencyKey: randomUUID(),
+        shownAt: now.getTime(),
+        now: dueAt,
+      };
+      const revealHeld = () =>
+        revealStudySessionCard(f.sessions, f.queue, f.cards, {
+          ownerId,
+          sessionId: stepSession,
+          practiceItemId: otherItem,
+          now: dueAt,
+          timeZone: held.timeZone,
+          presented: { shownAt: held.shownAt, revision: null },
+        });
+      expect(await revealHeld()).toEqual({ ok: false, reason: "card-changed" });
+      expect(await saveSessionReview(f, held)).toEqual({ ok: false, reason: "card-changed" });
+      await checked(
+        clientA.from("course_settings").update({ daily_new_limit: 100 }).eq("course_id", courseId),
+      );
+      expect(await revealHeld()).toMatchObject({ ok: true, practiceItemId: otherItem });
+      expect(await saveSessionReview(f, held)).toMatchObject({ ok: true, replayed: false });
+      expect(await saveSessionReview(f, held)).toMatchObject({ ok: true, replayed: true });
+      const next = await read(dueAt);
+      expect(next.ok && next.card?.practiceItemId).toBe(stepItem);
+      await checked(
+        clientA.from("course_settings").update({ daily_new_limit: 0 }).eq("course_id", courseId),
+      );
       expect(await saveSessionReview(f, { ...nextIntent, now: dueAt })).toEqual({
         ok: true,
         rating: "good",
@@ -907,7 +939,7 @@ describe.skipIf(!enabled)("Session reviews against local Supabase", () => {
       });
       expect(
         await checked(clientA.from("review_logs").select("id").eq("study_session_id", stepSession)),
-      ).toHaveLength(2);
+      ).toHaveLength(3);
       expect((await f.memory.getByItem({ ownerId, practiceItemId: stepItem }))?.revision).toBe(3);
     },
   );

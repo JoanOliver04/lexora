@@ -12,6 +12,7 @@ function form() {
     idempotencyKey: key,
     rating: "good",
     expectedRevision: "7",
+    shownAt: "1791712800000",
     ownerId: "forged",
   }))
     data.set(name, value);
@@ -43,6 +44,7 @@ describe("review HTTP transport", () => {
     });
     expect(options.body.get("ownerId")).toBeNull();
     expect(options.body.get("expectedRevision")).toBe("7");
+    expect(options.body.get("shownAt")).toBe("1791712800000");
     expect(options.signal.aborted).toBe(false);
   });
   it("never sends or queues an offline attempt", async () => {

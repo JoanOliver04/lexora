@@ -40,6 +40,7 @@ function stored(scope: StudySession["scope"] = { deckIds: null }): StudySession 
 function repositories() {
   const records = new Map<string, StudySession>();
   const sessions: StudySessionRepository = {
+    lastReviewAt: vi.fn().mockResolvedValue(null),
     listOpen: vi.fn().mockResolvedValue([]),
     transition: vi.fn(async ({ ownerId, sessionId, expectedStatus, status, endedAt }) => {
       const row = records.get(sessionId);
