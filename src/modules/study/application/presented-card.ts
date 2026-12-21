@@ -21,8 +21,14 @@ export async function resolvePresentedCard(
 ): Promise<QueueEntry | null> {
   if (!first || session.status !== "active") return null;
   const { presented, practiceItemId } = input;
-  if (first.practiceItemId === practiceItemId)
-    return !presented || first.revision === presented.revision ? first : null;
+  // A failed first save can leave initialized memory without a review.
+  // Only the untouched initial revision can still represent that new card.
+  const matches = (entry: QueueEntry) =>
+    entry.practiceItemId === practiceItemId &&
+    (!presented ||
+      entry.revision === presented.revision ||
+      (presented.revision === null && entry.phase === "new" && entry.revision === 1));
+  if (first.practiceItemId === practiceItemId) return matches(first) ? first : null;
   if (
     !presented ||
     typeof practiceItemId !== "string" ||
@@ -50,9 +56,5 @@ export async function resolvePresentedCard(
     "first",
   );
   const original = previous.ok ? previous.queue.entries[0] : undefined;
-  return original &&
-    original.practiceItemId === practiceItemId &&
-    original.revision === presented.revision
-    ? original
-    : null;
+  return original && matches(original) ? original : null;
 }

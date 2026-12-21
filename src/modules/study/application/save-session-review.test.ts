@@ -137,6 +137,19 @@ function fixture() {
 }
 
 describe("saveSessionReview", () => {
+  it("can retry a new card after initialization succeeds but the first commit fails", async () => {
+    const f = fixture();
+    const intent = { ...input, shownAt: now.getTime() };
+    vi.mocked(f.committer.commit).mockRejectedValueOnce(
+      new StudyError("unavailable", "Commit interrupted"),
+    );
+    await expect(saveSessionReview(f, intent)).rejects.toThrow("Commit interrupted");
+    expect(f.getStored()).toMatchObject({ revision: 1, state: { phase: "new" } });
+    expect(f.logs.size).toBe(0);
+    expect(await saveSessionReview(f, intent)).toMatchObject({ ok: true, replayed: false });
+    expect(f.memory.create).toHaveBeenCalledTimes(1);
+    expect(f.logs.size).toBe(1);
+  });
   it("saves the original card once when another step becomes due after reveal", async () => {
     const f = fixture();
     const later = new Date(now.getTime() + 60_000);
