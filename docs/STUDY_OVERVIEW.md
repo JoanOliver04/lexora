@@ -259,13 +259,18 @@ el prompt y la pista. No monta ni recibe respuesta, soluciones, ejemplo o
 explicación del concepto en el payload inicial. Los cuatro controles y sus
 descripciones son visibles, pero están deshabilitados hasta un reveal válido.
 
-El formulario invoca `revealStudyCardAction` con sesión e ítem; dueño, zona e
-instante proceden del contexto verificado del servidor. La acción ignora el
-estado previo y los campos adicionales del cliente. `revealStudySessionCard`
-autoriza la sesión, reconstruye su cola vigente y exige que el ID solicitado
-sea el primer pendiente. No permite consultar una respuesta de otro ítem
-fuera de alcance ni sustituye un frente por otro. La lectura final mantiene
-RLS y filtros de curso, concepto/ítem activos y modo V1.
+El formulario envía a `revealStudyCardAction` la sesión, el ítem, la revisión
+y el instante de presentación que generó el servidor. El servidor obtiene la
+identidad, la zona horaria y la hora actual del contexto verificado. Comprueba
+la sesión, el alcance, la revisión y el contenido activo antes de revelar.
+
+Desde LEX-23.16, `resolvePresentedCard` comprueba la primera tarjeta de la
+cola tanto al revelar como al valorar. Si otra se ha adelantado por vencer
+después de mostrar la pregunta, el servidor vuelve a consultar cuál era la
+primera con ese límite de vencimiento. Solo admite un instante dentro de la
+sesión, anterior al momento actual y sin otro repaso posterior en esa sesión.
+Los cupos del día, el acceso y la revisión se comprueban con los datos actuales.
+El repaso recién vencido queda disponible para el siguiente turno.
 
 Durante la petición se bloquea el doble envío. Un fallo deja el frente y las
 valoraciones deshabilitadas; la infraestructura tiene un mensaje de reintento
@@ -326,9 +331,11 @@ mostrar y ausencia de intervalos en el frente. Evidencia en
 
 El límite de servidor obtiene dueño, zona, reloj y configuración del servidor
 (`saveStudyReviewRequest` desde LEX-6.8).
-Solo acepta la intención: sesión, ítem, rating, revisión observada y clave UUID
-creada tras revelar. `saveSessionReview` exige sesión propia activa y el primer
-pendiente de la cola vigente; el contenido debe seguir siendo estudiable.
+Al valorar se envían sesión, ítem, valoración, revisión observada, clave UUID
+creada tras revelar y, cuando están disponibles, duración e instante de
+presentación. `saveSessionReview` exige una sesión propia activa y valida la
+tarjeta mostrada con las mismas reglas que el revelado. El reloj del servidor
+determina cuándo se guarda el repaso y calcula el siguiente vencimiento.
 Para memoria nueva, la revisión esperada es 1, nunca una revisión posterior
 encontrada durante una carrera. El cálculo usa los puertos existentes y
 `confirmReview` persiste memoria y log mediante la RPC atómica.
