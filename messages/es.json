@@ -234,7 +234,7 @@
       }
     },
     "credit": "Lexora, de JVOR Studios",
-    "copyright": "© 2026 JVOR Studios. Todos los derechos reservados."
+    "copyright": "© {year} JVOR Studios. Todos los derechos reservados."
   },
   "Privacy": {
     "title": "Privacidad",

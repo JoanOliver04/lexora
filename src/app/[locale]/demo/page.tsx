@@ -49,6 +49,7 @@ export default async function DemoPage({ params }: PageProps) {
           <Brand />
           <div className={styles["tools"]}>
             <LocaleSwitcher />
+            <ThemeToggle compact />
           </div>
         </div>
       </header>
@@ -98,12 +99,12 @@ export default async function DemoPage({ params }: PageProps) {
         </div>
       </main>
       <footer className={styles["footer"]}>
-        <StudioCredit />
         <Link href="/" className={styles["back"]}>
           <span aria-hidden="true">←</span> {t.home}
         </Link>
-        <PublicPolicyLinks />
-        <ThemeToggle />
+        <StudioCredit>
+          <PublicPolicyLinks />
+        </StudioCredit>
       </footer>
     </div>
   );

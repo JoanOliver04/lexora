@@ -1,12 +1,22 @@
 import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
 
-export function StudioCredit() {
+const yearInMadrid = new Intl.DateTimeFormat("es-ES", {
+  year: "numeric",
+  timeZone: "Europe/Madrid",
+});
+
+export function StudioCredit({ children }: { children?: ReactNode }) {
   const t = useTranslations("Home");
+  const Container = children ? "div" : "p";
 
   return (
-    <p className="text-sm leading-relaxed text-(--color-ink-muted)">
+    <Container className="text-sm leading-relaxed text-(--color-ink-muted)">
       <span className="block">{t("credit")}</span>
-      <small className="block text-xs">{t("copyright")}</small>
-    </p>
+      {children}
+      <small className="block text-xs">
+        {t("copyright", { year: yearInMadrid.format(new Date()) })}
+      </small>
+    </Container>
   );
 }

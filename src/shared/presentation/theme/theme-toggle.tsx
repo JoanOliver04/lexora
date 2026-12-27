@@ -12,7 +12,7 @@ import {
   subscribe,
 } from "./theme-store";
 
-export function ThemeToggle() {
+export function ThemeToggle({ compact = false }: { compact?: boolean }) {
   const t = useTranslations("Theme");
   const name = useId();
   const preference = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
@@ -30,6 +30,36 @@ export function ThemeToggle() {
     media.addEventListener("change", onChange);
     return () => media.removeEventListener("change", onChange);
   }, [preference]);
+
+  if (compact) {
+    return (
+      <label className="relative flex items-center" title={t("label")}>
+        <span className="sr-only">{t("label")}</span>
+        <svg
+          aria-hidden="true"
+          className="pointer-events-none absolute start-3 size-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+        >
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" />
+        </svg>
+        <select
+          className="min-h-11 cursor-pointer rounded-(--radius-control) border border-(--color-border-strong) bg-(--color-surface) ps-10 pe-2 text-sm text-(--color-ink)"
+          value={preference}
+          onChange={(event) => setPreference(event.target.value as ThemePreference)}
+        >
+          {themePreferences.map((option) => (
+            <option key={option} value={option}>
+              {t(option)}
+            </option>
+          ))}
+        </select>
+      </label>
+    );
+  }
 
   return (
     <fieldset className="flex min-w-0 flex-col gap-1 border-0 p-0 text-sm">

@@ -144,29 +144,40 @@ test("switching language preserves the tab's demo while a new tab starts fresh",
 });
 
 for (const locale of ["es", "en"] as const) {
-  test(`the demo footer keeps the theme first and copyright last on phones (${locale})`, async ({
+  test(`the demo keeps theme in the header and legal links between credit and copyright (${locale})`, async ({
     page,
   }) => {
     await page.goto(`/${locale}/demo`);
+    const header = page.getByRole("banner");
+    const theme = header.getByRole("combobox", { name: locale === "es" ? "Tema" : "Theme" });
+    await expect(theme).toBeVisible();
+    await expect(theme.locator("option")).toHaveCount(3);
     const footer = page.getByRole("contentinfo");
+    await expect(footer.locator("select, fieldset")).toHaveCount(0);
     await expect(footer.locator("nav a")).toHaveCount(2);
     await page.evaluate(() => document.fonts.ready);
-    for (const width of [320, 360, 390, 430]) {
+    for (const width of [320, 360, 384, 393, 430, 768, 1280]) {
       await page.setViewportSize({ width, height: 800 });
+      const brand = await header.getByRole("link", { name: "Lexora" }).boundingBox();
+      const control = await theme.boundingBox();
+      if (!brand || !control) throw new Error("Missing header controls");
+      expect(Math.abs(brand.y - control.y)).toBeLessThan(2);
+      expect(control.width).toBeGreaterThanOrEqual(44);
+      expect(control.x + control.width).toBeLessThanOrEqual(width);
       await expect
         .poll(() =>
           footer.evaluate((element) => {
             const rect = (selector: string) =>
               element.querySelector(selector)?.getBoundingClientRect();
-            const theme = rect("fieldset");
             const back = rect(":scope > a");
+            const credit = rect(":scope > div > span");
             const privacy = rect("nav a:first-child");
             const terms = rect("nav a:last-child");
             const copyright = rect("small");
-            if (!theme || !back || !privacy || !terms || !copyright) return false;
+            if (!back || !credit || !privacy || !terms || !copyright) return false;
             return (
-              theme.bottom <= back.top &&
-              back.bottom <= privacy.top &&
+              back.bottom <= credit.top &&
+              credit.bottom <= privacy.top &&
               Math.abs(privacy.top - terms.top) < 1 &&
               terms.bottom <= copyright.top &&
               element.scrollWidth <= element.clientWidth
@@ -183,7 +194,7 @@ test("the demo can be read and operated in light and dark themes at narrow width
 }, info) => {
   test.setTimeout(90_000);
   await page.goto("/es/demo");
-  await page.getByRole("radio", { name: "Oscuro", exact: true }).check();
+  await page.getByRole("combobox", { name: "Tema", exact: true }).selectOption("dark");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await page.getByRole("button", { name: "Revelar significado" }).click();
   await expect(page.getByRole("button", { name: "Bien", exact: true })).toBeVisible();
