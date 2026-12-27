@@ -6,12 +6,18 @@ const yearInMadrid = new Intl.DateTimeFormat("es-ES", {
   timeZone: "Europe/Madrid",
 });
 
-export function StudioCredit({ children }: { children?: ReactNode }) {
+export function StudioCredit({
+  children,
+  className = "",
+}: {
+  children?: ReactNode;
+  className?: string;
+}) {
   const t = useTranslations("Home");
   const Container = children ? "div" : "p";
 
   return (
-    <Container className="text-sm leading-relaxed text-(--color-ink-muted)">
+    <Container className={`text-sm leading-relaxed text-(--color-ink-muted) ${className}`}>
       <span className="block">{t("credit")}</span>
       {children}
       <small className="block text-xs">

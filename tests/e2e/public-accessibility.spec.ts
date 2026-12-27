@@ -23,8 +23,24 @@ for (const locale of ["es", "en"] as const)
       locale === "es"
         ? `© ${year} JVOR Studios. Todos los derechos reservados.`
         : `© ${year} JVOR Studios. All rights reserved.`;
-    for (const path of ["", "/demo", "/login", "/signup", "/privacy", "/terms"]) {
+    for (const path of [
+      "",
+      "/demo",
+      "/login",
+      "/signup",
+      "/forgot-password",
+      "/reset-password",
+      "/privacy",
+      "/terms",
+    ]) {
       await page.goto(`/${locale}${path}`);
+      const footer = page.locator("footer");
+      await expect(footer.locator("select, fieldset")).toHaveCount(0);
+      await expect(footer.locator("span + nav + small")).toHaveCount(1);
+      await expect(footer.locator("nav a")).toHaveCount(2);
+      await expect(
+        page.getByRole("combobox", { name: locale === "es" ? "Tema" : "Theme", exact: true }),
+      ).toBeVisible();
       await expect(page.locator("footer").getByText(notice, { exact: true })).toBeVisible();
     }
   });
@@ -116,24 +132,18 @@ for (const locale of ["es", "en"] as const)
   test(`public/auth reflow and native theme keyboard (${locale})`, async ({ page }, info) => {
     test.setTimeout(90000);
     await page.goto(`/${locale}/login`);
-    const light = page.getByRole("radio", {
-      name: locale === "es" ? "Claro" : "Light",
+    const theme = page.getByRole("combobox", {
+      name: locale === "es" ? "Tema" : "Theme",
       exact: true,
     });
-    await light.check();
-    await light.focus();
-    await page.keyboard.press("ArrowRight");
-    const dark = page.getByRole("radio", {
-      name: locale === "es" ? "Oscuro" : "Dark",
-      exact: true,
-    });
-    await expect(dark).toBeChecked();
+    await theme.selectOption("light");
+    await theme.focus();
+    await page.keyboard.press("ArrowDown");
+    await expect(theme).toHaveValue("dark");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    for (const radio of await page.getByRole("radio").all()) {
-      const target = await radio.locator("..").boundingBox();
-      expect(target!.height).toBeGreaterThanOrEqual(44);
-      expect(target!.width).toBeGreaterThanOrEqual(44);
-    }
+    const target = await theme.boundingBox();
+    expect(target!.height).toBeGreaterThanOrEqual(44);
+    expect(target!.width).toBeGreaterThanOrEqual(44);
     for (const route of ["", "/login", "/signup", "/forgot-password", "/reset-password"]) {
       await page.goto(`/${locale}${route}`);
       await assertStudyLayout(
@@ -165,21 +175,17 @@ for (const locale of ["es", "en"] as const)
       };
     });
     await page.goto(`/${locale}/login`);
-    const dark = page.getByRole("radio", {
-      name: locale === "es" ? "Oscuro" : "Dark",
+    const theme = page.getByRole("combobox", {
+      name: locale === "es" ? "Tema" : "Theme",
       exact: true,
     });
-    const system = page.getByRole("radio", {
-      name: locale === "es" ? "Sistema" : "System",
-      exact: true,
-    });
-    await dark.check();
-    await expect(dark).toBeChecked();
+    await theme.selectOption("dark");
+    await expect(theme).toHaveValue("dark");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    await system.check();
-    await expect(system).toBeChecked();
+    await theme.selectOption("system");
+    await expect(theme).toHaveValue("system");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     await page.emulateMedia({ colorScheme: "dark" });
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    await expect(system).toBeChecked();
+    await expect(theme).toHaveValue("system");
   });

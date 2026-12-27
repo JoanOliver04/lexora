@@ -47,7 +47,7 @@ test.describe("landing", () => {
     await page.goto("/es");
 
     const html = page.locator("html");
-    await page.getByRole("radio", { name: "Oscuro" }).click();
+    await page.getByRole("combobox", { name: "Tema" }).selectOption("dark");
     await expect(html).toHaveAttribute("data-theme", "dark");
 
     await page.reload();
@@ -57,7 +57,7 @@ test.describe("landing", () => {
     // habría un destello claro y este aserto pasaría igualmente, así que se
     // comprueba además que la preferencia quedó marcada.
     await expect(html).toHaveAttribute("data-theme", "dark");
-    await expect(page.getByRole("radio", { name: "Oscuro" })).toBeChecked();
+    await expect(page.getByRole("combobox", { name: "Tema" })).toHaveValue("dark");
   });
 
   test("expone la comprobación de salud sin filtrar detalles internos", async ({ request }) => {

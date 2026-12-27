@@ -9,10 +9,8 @@ import type { UiLocale } from "@/i18n/routing";
 import { V1_SCHEDULER_CONFIG } from "@/modules/study/domain/scheduler-config";
 import { publicPageMetadata } from "@/shared/presentation/public-page-metadata";
 import { Brand } from "@/shared/presentation/components/brand";
-import { ThemeToggle } from "@/shared/presentation/theme/theme-toggle";
-import { LocaleSwitcher } from "../locale-switcher";
-import { PublicPolicyLinks } from "../public-policy-links";
-import { StudioCredit } from "../studio-credit";
+import { PublicTools } from "../public-tools";
+import { StudioFooter } from "../public-policy-links";
 import { SessionControls } from "../session-controls";
 import station from "../station.webp";
 import { demoCopy } from "./demo-copy";
@@ -47,10 +45,7 @@ export default async function DemoPage({ params }: PageProps) {
       <header className={styles["header"]}>
         <div className={styles["topBar"]}>
           <Brand />
-          <div className={styles["tools"]}>
-            <LocaleSwitcher />
-            <ThemeToggle compact />
-          </div>
+          <PublicTools />
         </div>
       </header>
       <main className={styles["main"]}>
@@ -102,9 +97,7 @@ export default async function DemoPage({ params }: PageProps) {
         <Link href="/" className={styles["back"]}>
           <span aria-hidden="true">←</span> {t.home}
         </Link>
-        <StudioCredit>
-          <PublicPolicyLinks />
-        </StudioCredit>
+        <StudioFooter />
       </footer>
     </div>
   );

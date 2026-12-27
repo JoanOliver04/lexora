@@ -3,9 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { isPrivateAccessEnabled } from "@/composition/deployment";
 import { ClientMessages } from "@/i18n/client-messages";
 
-import { ThemeToggle } from "@/shared/presentation/theme/theme-toggle";
-
-import { LocaleSwitcher } from "../locale-switcher";
+import { PublicTools } from "../public-tools";
 import { Link } from "@/i18n/navigation";
 import { Brand } from "@/shared/presentation/components/brand";
 
@@ -20,10 +18,7 @@ export default async function AuthLayout({ children }: { children: ReactNode }) 
     <div className="flex min-h-screen flex-col">
       <header className="auth-topbar">
         <Brand />
-        <div className="flex flex-wrap items-end gap-4">
-          <LocaleSwitcher />
-          <ThemeToggle />
-        </div>
+        <PublicTools />
       </header>
       <div className="flex flex-1 flex-col">
         {isPrivateAccessEnabled() ? (

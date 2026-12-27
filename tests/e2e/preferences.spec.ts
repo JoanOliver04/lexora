@@ -91,6 +91,8 @@ for (const locale of ["es", "en"] as const) {
         ),
       );
       await page.goto(`/${locale}/app/settings`);
+      await expect(page.locator("footer span + nav + small")).toBeVisible();
+      await expect(page.locator("footer nav a")).toHaveCount(2);
       await stale.goto(`/${locale}/app/settings`);
       const save = locale === "es" ? "Guardar preferencias" : "Save preferences";
       await page.locator("#dailyNewLimit").fill("101");

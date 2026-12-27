@@ -9,13 +9,11 @@ import {
   workspaceDestinations,
 } from "@/shared/presentation/components/workspace-destinations";
 import { publicPageMetadata } from "@/shared/presentation/public-page-metadata";
-import { ThemeToggle } from "@/shared/presentation/theme/theme-toggle";
 
 import { getLandingCopy } from "./landing-copy";
 import styles from "./landing.module.css";
-import { LocaleSwitcher } from "./locale-switcher";
-import { PublicPolicyLinks } from "./public-policy-links";
-import { StudioCredit } from "./studio-credit";
+import { PublicTools } from "./public-tools";
+import { StudioFooter } from "./public-policy-links";
 import { SessionControls } from "./session-controls";
 import station from "./station.webp";
 
@@ -43,24 +41,21 @@ export default async function Home({ params }: HomeProps) {
       <div className={styles["page"]}>
         <header className={styles["header"]}>
           <Brand />
-          <div className={styles["headerNav"]}>
-            <a className={styles["methodLink"]} href="#method">
-              {copy.method}
-            </a>
-            <div className={styles["language"]}>
-              <LocaleSwitcher />
-            </div>
-            <div className={styles["session"]}>
-              <Suspense
-                fallback={
-                  <Link href="/login" className={styles["account"]}>
-                    {auth("login.submit")}
-                  </Link>
-                }
-              >
-                <SessionControls locale={locale} />
-              </Suspense>
-            </div>
+
+          <a className={styles["methodLink"]} href="#method">
+            {copy.method}
+          </a>
+          <PublicTools />
+          <div className={styles["session"]}>
+            <Suspense
+              fallback={
+                <Link href="/login" className={styles["account"]}>
+                  {auth("login.submit")}
+                </Link>
+              }
+            >
+              <SessionControls locale={locale} />
+            </Suspense>
           </div>
         </header>
 
@@ -155,9 +150,7 @@ export default async function Home({ params }: HomeProps) {
         </main>
 
         <footer className={styles["footer"]}>
-          <StudioCredit />
-          <PublicPolicyLinks />
-          <ThemeToggle />
+          <StudioFooter />
         </footer>
       </div>
     </div>

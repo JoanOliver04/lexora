@@ -44,7 +44,7 @@ test("CSP blocks a parser-inserted inline script and permits the theme and hydra
     )
     .toContain("script-src-elem");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await page.getByRole("radio", { name: "Light", exact: true }).check();
+  await page.getByRole("combobox", { name: "Theme", exact: true }).selectOption("light");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   expect(
     await page.evaluate(() =>
