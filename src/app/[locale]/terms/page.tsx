@@ -1,7 +1,8 @@
+import { PublicTools } from "../public-tools";
 import type { Metadata } from "next";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { StudioCredit } from "../studio-credit";
+import { StudioFooter } from "../public-policy-links";
 
 const updatedOn = "2026-11-21";
 const sections = ["service", "account", "materials", "use", "availability"] as const;
@@ -27,12 +28,15 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-3xl flex-col gap-8 px-4 py-8 sm:px-6 sm:py-12">
-      <Link
-        href="/"
-        className="inline-flex min-h-11 items-center self-start text-sm text-(--color-accent) underline underline-offset-4"
-      >
-        {privacy("back")}
-      </Link>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <Link
+          href="/"
+          className="inline-flex min-h-11 items-center self-start text-sm text-(--color-accent) underline underline-offset-4"
+        >
+          {privacy("back")}
+        </Link>
+        <PublicTools />
+      </div>
       <header className="space-y-3">
         <p className="text-sm font-medium tracking-widest text-(--color-ink-muted)">JVOR Studios</p>
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{t("title")}</h1>
@@ -74,7 +78,7 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
         </Link>
       </section>
       <footer>
-        <StudioCredit />
+        <StudioFooter />
       </footer>
     </main>
   );

@@ -1,0 +1,66 @@
+.tools {
+  display: flex;
+  max-width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.tools > label > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.tools select {
+  min-height: 2.75rem;
+  background-color: var(--card, var(--color-surface));
+  color: var(--ink, var(--color-ink));
+  border-color: var(--edge, var(--color-border-strong));
+}
+.tools select:hover {
+  border-color: var(--blue, var(--color-accent));
+}
+
+@media (max-width: 30rem) {
+  .tools select {
+    padding-inline-end: 0.25rem;
+  }
+  .tools > label:first-child select {
+    padding-inline-start: 0.5rem;
+  }
+}
+@media (max-width: 23.99rem) {
+  .tools svg + select {
+    width: 2.75rem;
+    padding: 0;
+    appearance: none;
+    color: transparent;
+  }
+  .tools option {
+    color: var(--ink, var(--color-ink));
+    background: var(--card, var(--color-surface));
+  }
+}
+
+.credit {
+  text-align: center;
+  text-wrap: balance;
+  color: var(--muted, var(--color-ink-muted));
+}
+.credit > span {
+  color: var(--ink, var(--color-ink));
+  font-weight: 600;
+}
+.credit nav {
+  justify-content: center;
+  column-gap: 1rem;
+  margin-block: 0.125rem 0.375rem;
+}
+.credit nav a {
+  color: var(--blue, var(--color-accent));
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+.credit nav a:hover {
+  text-decoration-color: currentColor;
+}

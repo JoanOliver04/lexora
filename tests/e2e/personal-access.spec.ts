@@ -37,6 +37,23 @@ for (const locale of ["es", "en"] as const)
     await page.locator('[name="password"]').fill(PASSWORD);
     await page.locator('button[type="submit"]').click();
     await expect(page).toHaveURL(`/${locale}`);
+    const header = page.getByRole("banner");
+    await expect(header.getByRole("combobox")).toHaveCount(2);
+    await expect(page.locator("footer span + nav + small")).toBeVisible();
+    const viewport = page.viewportSize()!;
+    for (const width of [320, 360, 393, 430]) {
+      await page.setViewportSize({ width, height: 800 });
+      const brand = await header.getByRole("link", { name: "Lexora", exact: true }).boundingBox();
+      const theme = await header
+        .getByRole("combobox", { name: locale === "es" ? "Tema" : "Theme" })
+        .boundingBox();
+      const logout = await header.getByRole("button").boundingBox();
+      if (!brand || !theme || !logout) throw new Error("Missing signed-in controls");
+      expect(Math.abs(brand.y - theme.y)).toBeLessThan(2);
+      expect(logout.y).toBeGreaterThanOrEqual(theme.y + theme.height);
+      expect(await header.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+    }
+    await page.setViewportSize(viewport);
     await expect(
       page.getByRole("link", { name: locale === "es" ? "Abrir mi espacio" : "Open my workspace" }),
     ).toBeVisible();

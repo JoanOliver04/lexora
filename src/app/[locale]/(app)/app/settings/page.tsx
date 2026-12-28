@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getPreferencesForCurrentUser } from "@/composition/preferences";
 import { getCurrentUserId } from "@/composition/identity";
 import { Link } from "@/i18n/navigation";
-import { StudioCredit } from "../../../studio-credit";
+import { StudioFooter } from "../../../public-policy-links";
 import { courseChoiceLabels } from "@/modules/courses/presentation/language-names";
 import { FormStatus } from "@/shared/presentation/components";
 import { PreferencesForm } from "./preferences-form";
@@ -112,7 +112,7 @@ export default async function SettingsPage({
         googleFailed={query.verification === "failed"}
       />
       <footer>
-        <StudioCredit />
+        <StudioFooter />
       </footer>
     </main>
   );
