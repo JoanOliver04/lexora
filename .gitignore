@@ -9,6 +9,7 @@
 # documentación (STATUS, OPEN_QUESTIONS, ADR, evidence) sí es pública.
 # También queda aquí el material privado de Anki usado para pruebas.
 no_visible_en_github/
+/AGENTS.md
 
 # --- Entorno y secretos ----------------------------------------------
 .env
